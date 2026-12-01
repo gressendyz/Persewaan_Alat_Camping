@@ -8,6 +8,10 @@
 @section('content')
     <h1>Login</h1>
 
+    @if (session('status'))
+        <p role="status">{{ session('status') }}</p>
+    @endif
+
     <form method="POST" action="{{ route('login.store') }}">
         @csrf
 
@@ -27,4 +31,7 @@
 
         <button type="submit">Masuk</button>
     </form>
+
+    <p>Belum punya akun? <a href="{{ route('register') }}">Daftar sebagai Penyewa</a></p>
+
 @endsection
