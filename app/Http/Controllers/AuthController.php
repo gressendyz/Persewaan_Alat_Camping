@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-// uyguyv
+
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
