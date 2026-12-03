@@ -261,4 +261,8 @@ main form button:hover {
     .main {
         padding-top: 25px;
     }
+    .subtitle {
+        color: var(--abu);
+        margin: -6px 0 20px;
+    }
 }

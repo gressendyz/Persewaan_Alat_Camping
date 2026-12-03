@@ -1,16 +1,30 @@
-{{-- Layout sementara untuk menguji login, logout, dan sesi pengguna.
-     Anggota 2 akan mengerjakan layout utama dan dashboard tiap role. --}}
-
 @extends('app')
 
 @section('title', 'Dashboard')
 
 @section('content')
-    <h1>Halo, {{ auth()->user()->name }}</h1>
-    <p>Role: {{ auth()->user()->role?->name ?? 'Belum ditetapkan' }}</p>
+    @php
+        $roleName = strtolower(auth()->user()->role?->name ?? '');
+    @endphp
 
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit">Keluar</button>
-    </form>
+    <h1>Halo, {{ auth()->user()->name }}</h1>
+
+    @switch($roleName)
+        @case('admin')
+            @include('dashboards.admin')
+            @break
+
+        @case('petugas')
+            @include('dashboards.petugas')
+            @break
+
+        @case('penyewa')
+            @include('dashboards.penyewa')
+            @break
+
+        @default
+            <div class="card">
+                <p>Role akun ini belum dikenali: <strong>{{ auth()->user()->role?->name ?? 'belum ditetapkan' }}</strong></p>
+            </div>
+    @endswitch
 @endsection
