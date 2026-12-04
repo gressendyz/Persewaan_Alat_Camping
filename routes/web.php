@@ -29,3 +29,7 @@ Route::middleware('auth')->group(function () {
 Route::get('/admin/akses-uji', function () {
     return 'Akses Admin berhasil.';
 })->middleware(['auth', CheckRole::class . ':admin']);
+
+Route::view('/pengembalian/create', 'pengembalian.create')
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('pengembalian.create');
