@@ -29,3 +29,11 @@ Route::middleware('auth')->group(function () {
 Route::get('/admin/akses-uji', function () {
     return 'Akses Admin berhasil.';
 })->middleware(['auth', CheckRole::class . ':admin']);
+
+Route::view('/perpanjangan/create', 'perpanjangan.create')
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('perpanjangan.create');
+
+Route::view('/perpanjangan/persetujuan', 'perpanjangan.persetujuan')
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('perpanjangan.persetujuan');
