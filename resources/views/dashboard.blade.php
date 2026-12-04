@@ -14,17 +14,12 @@
             @include('dashboards.admin')
             @break
 
-        @case('petugas')
-            @include('dashboards.petugas')
-            @break
-
         @case('penyewa')
             @include('dashboards.penyewa')
             @break
 
         @default
-            <div class="card">
-                <p>Role akun ini belum dikenali: <strong>{{ auth()->user()->role?->name ?? 'belum ditetapkan' }}</strong></p>
-            </div>
+        <div class="card">
+            <p>Role akun ini belum dikenali: <strong>{{ auth()->user()->role?->name ?? 'belum ditetapkan' }}</strong></p>
+        </div>
     @endswitch
-@endsection
