@@ -34,3 +34,7 @@ Route::get('/admin/akses-uji', function () {
 Route::resource('admin/categories', CategoryController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
     ->middleware(['auth', CheckRole::class . ':admin']);
+
+Route::get('/kategori', [CategoryController::class, 'browse'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('categories.browse');

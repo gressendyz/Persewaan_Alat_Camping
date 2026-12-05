@@ -129,4 +129,14 @@ class CategoryController extends Controller
             }
         };
     }
+
+    public function browse()
+    {
+        $categories = Category::query()
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->paginate(10);
+
+        return view('categories.browse', compact('categories'));
+    }
 }
