@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Middleware\CheckRole;
 use Illuminate\Support\Facades\Route;
 
@@ -29,3 +30,7 @@ Route::middleware('auth')->group(function () {
 Route::get('/admin/akses-uji', function () {
     return 'Akses Admin berhasil.';
 })->middleware(['auth', CheckRole::class . ':admin']);
+
+Route::resource('admin/categories', CategoryController::class)
+    ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+    ->middleware(['auth', CheckRole::class . ':admin']);
