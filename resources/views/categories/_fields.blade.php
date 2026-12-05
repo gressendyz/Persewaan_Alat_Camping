@@ -1,24 +1,36 @@
-<div>
-    <label for="name">Nama kategori</label>
-    <input id="name" name="name"
-           value="{{ old('name', $category->name ?? '') }}"
-           maxlength="100" required>
+<div style="margin-bottom: 16px;">
+    <label for="name">Nama Kategori</label>
+    <input
+        type="text"
+        id="name"
+        name="name"
+        value="{{ old('name', $category->name ?? '') }}"
+        placeholder="Contoh: Tenda"
+        maxlength="100"
+        required
+    >
 
     @error('name')
-        <p>{{ $message }}</p>
+        <p style="margin: 6px 0 0; color: #b91c1c;">{{ $message }}</p>
     @enderror
 </div>
 
-<div>
+<div style="margin-bottom: 16px;">
     <label for="description">Deskripsi (opsional)</label>
-    <textarea id="description" name="description">{{ old('description', $category->description ?? '') }}</textarea>
+    <textarea
+        id="description"
+        name="description"
+        rows="4"
+        placeholder="Contoh: Tenda camping berbagai kapasitas."
+        style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px;"
+    >{{ old('description', $category->description ?? '') }}</textarea>
 
     @error('description')
-        <p>{{ $message }}</p>
+        <p style="margin: 6px 0 0; color: #b91c1c;">{{ $message }}</p>
     @enderror
 </div>
 
-<div>
+<div style="margin-bottom: 16px;">
     <label for="is_active">Status</label>
 
     @php
@@ -31,6 +43,6 @@
     </select>
 
     @error('is_active')
-        <p>{{ $message }}</p>
+        <p style="margin: 6px 0 0; color: #b91c1c;">{{ $message }}</p>
     @enderror
 </div>

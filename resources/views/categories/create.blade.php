@@ -3,14 +3,21 @@
 @section('title', 'Tambah Kategori Alat')
 
 @section('content')
-    <h1>Tambah Kategori Alat</h1>
+    <div class="dashboard-header">
+        <h1 class="page-title">Tambah Kategori Alat</h1>
+        <p class="page-description">Tambahkan kategori perlengkapan camping baru.</p>
+    </div>
 
-<form method="POST" action="{{ route('categories.store') }}">
-    @csrf
+    <div class="card">
+        <form method="POST" action="{{ route('categories.store') }}">
+            @csrf
 
-    @include('categories._fields')
+            @include('categories._fields')
 
-    <button type="submit">Simpan</button>
-    <a href="{{ route('categories.index') }}">Batal</a>
-</form>
-    @endsection
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px;">
+                <button type="submit" class="btn">Simpan Kategori</button>
+                <a href="{{ route('categories.index') }}">Batal</a>
+            </div>
+        </form>
+    </div>
+@endsection
