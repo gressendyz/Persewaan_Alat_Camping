@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Perlengkapan extends Model
 {
-    // Kolom yang boleh diisi massal (create/update)
+    use HasFactory;
+
+    protected $table = 'perlengkapans';
+
     protected $fillable = [
         'kategori_id',
         'kode',
@@ -19,15 +22,19 @@ class Perlengkapan extends Model
         'is_active',
     ];
 
-    // Ubah tipe data otomatis saat diambil dari database
     protected $casts = [
-        'is_active' => 'boolean',
         'tarif_harian' => 'decimal:2',
+        'is_active'    => 'boolean',
     ];
 
-    // Satu perlengkapan dimiliki oleh satu kategori
-    public function kategori(): BelongsTo
+    public function category()
     {
-        return $this->belongsTo(Kategori::class, 'kategori_id');
+        return $this->belongsTo(Category::class, 'kategori_id');
     }
+
+    // Aktifkan / sesuaikan jika model DetailSewa / RentalDetail dari Gressendy sudah ada
+    // public function rentalDetails()
+    // {
+    //     return $this->hasMany(RentalDetail::class, 'item_id');
+    // }
 }

@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Middleware\CheckRole;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PerlengkapanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -38,3 +39,7 @@ Route::resource('admin/categories', CategoryController::class)
 Route::get('/kategori', [CategoryController::class, 'browse'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('categories.browse');
+
+Route::resource('admin/perlengkapan', PerlengkapanController::class)
+    ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+    ->middleware(['auth', CheckRole::class . ':admin']);
