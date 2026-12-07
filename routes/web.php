@@ -1,10 +1,11 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CategoryController;
 use App\Http\Middleware\CheckRole;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PerlengkapanController;
+use App\Http\Controllers\RentalController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -43,3 +44,13 @@ Route::get('/kategori', [CategoryController::class, 'browse'])
 Route::resource('admin/perlengkapan', PerlengkapanController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
     ->middleware(['auth', CheckRole::class . ':admin']);
+
+Route::get('/pengajuan-sewa/buat', [RentalController::class, 'create'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rentals.create');
+Route::post('/pengajuan-sewa', [RentalController::class, 'store'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rentals.store');
+Route::get('/pengajuan-sewa', [RentalController::class, 'index'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rentals.index');
