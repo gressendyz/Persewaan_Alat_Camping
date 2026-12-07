@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Kategori;
+use App\Models\category;
 use App\Models\Perlengkapan;
 use Illuminate\Database\Seeder;
 
@@ -36,7 +36,7 @@ class PerlengkapanSeeder extends Seeder
 
         foreach ($data as $namaKategori => $daftarAlat) {
             // Ambil kategori, kalau belum ada langsung dibuat
-            $kategori = Kategori::firstOrCreate(
+            $kategori = category::firstOrCreate(
                 ['nama' => $namaKategori],
                 ['deskripsi' => 'Kategori ' . $namaKategori]
             );
