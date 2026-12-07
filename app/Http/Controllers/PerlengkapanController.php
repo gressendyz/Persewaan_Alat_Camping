@@ -34,7 +34,7 @@ class PerlengkapanController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'kategori_id'   => 'required|exists:kategori_alats,id',
+            'kategori_id'   => 'required|exists:categories,id',
             'kode'          => 'required|string|max:30|unique:perlengkapans,kode',
             'nama'          => 'required|string|max:150',
             'deskripsi'     => 'nullable|string',
@@ -66,7 +66,7 @@ class PerlengkapanController extends Controller
     public function update(Request $request, Perlengkapan $perlengkapan)
     {
         $validated = $request->validate([
-            'kategori_id'   => 'required|exists:kategori_alats,id',
+            'kategori_id'   => 'required|exists:categories,id',
             'kode'          => 'required|string|max:30|unique:perlengkapans,kode,' . $perlengkapan->id,
             'nama'          => 'required|string|max:150',
             'deskripsi'     => 'nullable|string',

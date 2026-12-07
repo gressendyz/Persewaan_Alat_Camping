@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             // FK ke kategori_alats; restrict supaya kategori yang masih dipakai tidak bisa dihapus
             $table->foreignId('kategori_id')
-                ->constrained('kategori_alats')
+                ->constrained('categories')
                 ->restrictOnDelete();
             $table->string('kode')->unique();
             $table->string('nama');
