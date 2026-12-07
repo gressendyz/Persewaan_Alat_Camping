@@ -26,7 +26,7 @@
 
     <section class="features">
 
-        <a href="{{ route('kategori.index') }}"
+        <a href="{{ route('categories.index') }}"
            class="card"
            style="text-decoration: none; color: inherit; display: block; cursor: pointer;">
             <h3>📂 Kategori Alat</h3>
@@ -64,7 +64,7 @@
 
     <section class="features">
 
-        <a href="{{ route('kategori.index') }}"
+        <a href="{{ route('categories.browse') }}"
            class="card"
            style="text-decoration: none; color: inherit; display: block; cursor: pointer;">
             <h3>⛺ Kategori Alat</h3>
