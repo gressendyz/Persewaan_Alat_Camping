@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Middleware\CheckRole;
@@ -43,3 +44,8 @@ Route::get('/kategori', [CategoryController::class, 'browse'])
 Route::resource('admin/perlengkapan', PerlengkapanController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
     ->middleware(['auth', CheckRole::class . ':admin']);
+
+Route::resource('admin/payment-methods', PaymentMethodController::class)
+    ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->names('payment-methods'); // Menentukan nama route agar konsisten

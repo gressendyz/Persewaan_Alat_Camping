@@ -31,14 +31,19 @@
            style="text-decoration: none; color: inherit; display: block; cursor: pointer;">
             <h3>📂 Kategori Alat</h3>
             <p>Kelola kategori perlengkapan camping yang tersedia di CampRent.</p>
-            <strong>Modul M1 →</strong>
         </a>
 
         <div class="card">
             <h3>📋 Pengajuan Sewa</h3>
             <p>Pantau dan kelola pengajuan penyewaan yang dilakukan pelanggan.</p>
-            <strong>Modul T1</strong>
         </div>
+
+        <a href="{{ route('payment-methods.index') }}"
+           class="card"
+           style="text-decoration: none; color: inherit; display: block; cursor: pointer;">
+            <h3>💳 Metode Pembayaran</h3>
+            <p>Kelola metode pembayaran yang tersedia untuk transaksi penyewaan perlengkapan camping.</p>
+        </a>
 
         <div class="card">
             <h3>👥 Informasi Pengguna</h3>
@@ -75,7 +80,6 @@
         <div class="card">
             <h3>📝 Pengajuan Sewa</h3>
             <p>Ajukan penyewaan perlengkapan camping sesuai kebutuhanmu.</p>
-            <strong>Modul T1</strong>
         </div>
 
         <div class="card">
