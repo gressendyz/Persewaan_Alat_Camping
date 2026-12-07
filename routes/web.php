@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Middleware\CheckRole;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PerlengkapanController;
+use App\Http\Controllers\HandoverController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -42,4 +43,8 @@ Route::get('/kategori', [CategoryController::class, 'browse'])
 
 Route::resource('admin/perlengkapan', PerlengkapanController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+    ->middleware(['auth', CheckRole::class . ':admin']);
+
+Route::resource('admin/handovers', HandoverController::class)
+    ->only(['index', 'create', 'store', 'show'])
     ->middleware(['auth', CheckRole::class . ':admin']);

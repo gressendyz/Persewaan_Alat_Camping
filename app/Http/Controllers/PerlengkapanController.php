@@ -27,14 +27,14 @@ class PerlengkapanController extends Controller
 
     public function create()
     {
-        $categories = Category::where('is_active', true)->get();
+        $categories = Category::orderBy('name')->get();
         return view('perlengkapan.create', compact('categories'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'kategori_id'   => 'required|exists:kategori_alats,id',
+            'kategori_id'   => 'required|exists:categories,id',
             'kode'          => 'required|string|max:30|unique:perlengkapans,kode',
             'nama'          => 'required|string|max:150',
             'deskripsi'     => 'nullable|string',
@@ -59,14 +59,14 @@ class PerlengkapanController extends Controller
 
     public function edit(Perlengkapan $perlengkapan)
     {
-        $categories = Category::where('is_active', true)->get();
+        $categories = Category::orderBy('name')->get();
         return view('perlengkapan.edit', compact('perlengkapan', 'categories'));
     }
 
     public function update(Request $request, Perlengkapan $perlengkapan)
     {
         $validated = $request->validate([
-            'kategori_id'   => 'required|exists:kategori_alats,id',
+            'kategori_id'   => 'required|exists:categories,id',
             'kode'          => 'required|string|max:30|unique:perlengkapans,kode,' . $perlengkapan->id,
             'nama'          => 'required|string|max:150',
             'deskripsi'     => 'nullable|string',
