@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PerlengkapanController;
 use App\Http\Controllers\RentalController;
+use App\Http\Controllers\Admin\RentalReviewController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -54,3 +55,13 @@ Route::post('/pengajuan-sewa', [RentalController::class, 'store'])
 Route::get('/pengajuan-sewa', [RentalController::class, 'index'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('rentals.index');
+
+Route::get('/admin/pengajuan-sewa', [RentalReviewController::class, 'index'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('admin.rentals.index');
+Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
+    RentalReviewController::class,
+    'updateDecision',
+])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('admin.rentals.decision');
