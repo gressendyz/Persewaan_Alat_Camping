@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
-use Carbon\CarbonImmutable;
 
 class RentalReviewController extends Controller
 {
@@ -78,6 +77,8 @@ class RentalReviewController extends Controller
             ->get()
             ->keyBy('id');
 
+        $availability = app(RentalAvailability::class);
+
         foreach ($details as $detail) {
             $alat = $perlengkapans->get($detail->perlengkapan_id);
 
@@ -87,44 +88,12 @@ class RentalReviewController extends Controller
                 ]);
             }
 
-            $sisa = app(RentalAvailability::class)->available($alat, $mulai, $kembali);
+            $sisa = $availability->available($alat, $mulai, $kembali);
 
             if ((int) $detail->jumlah > $sisa) {
                 throw ValidationException::withMessages([
                     'keputusan' => "Stok {$alat->nama} tidak cukup pada rentang tanggal sewa.",
                 ]);
-            }
-
-            $perubahanPerTanggal = [$mulai => 0];
-
-            foreach ($reservasi as $sewa) {
-                $awal = max($mulai, $sewa->tanggal_mulai->toDateString());
-                $akhir = min($kembali, $sewa->tanggal_kembali_rencana->toDateString());
-                $setelahAkhir = CarbonImmutable::parse($akhir)->addDay()->toDateString();
-
-                $perubahanPerTanggal[$awal] =
-                    ($perubahanPerTanggal[$awal] ?? 0) + (int) $sewa->jumlah;
-
-                $perubahanPerTanggal[$setelahAkhir] =
-                    ($perubahanPerTanggal[$setelahAkhir] ?? 0) - (int) $sewa->jumlah;
-            }
-
-            ksort($perubahanPerTanggal);
-
-            $terpesan = 0;
-
-            foreach ($perubahanPerTanggal as $tanggal => $perubahan) {
-                if ($tanggal > $kembali) {
-                    break;
-                }
-
-                $terpesan += $perubahan;
-
-                if ($terpesan + (int) $detail->jumlah > (int) $alat->stok_tersedia) {
-                    throw ValidationException::withMessages([
-                        'keputusan' => "Stok {$alat->nama} tidak cukup pada {$tanggal}.",
-                    ]);
-                }
             }
         }
     }
