@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Perlengkapan;
 use App\Models\Rental;
+use App\Services\RentalAvailability;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,17 +14,54 @@ use Illuminate\View\View;
 
 class RentalController extends Controller
 {
-    public function create(): View
+    public function index(Request $request): View
     {
+        $rentals = Rental::query()
+            ->where('user_id', $request->user()->id)
+            ->orderByDesc('id')
+            ->paginate(10);
+
+        return view('rentals.index', compact('rentals'));
+    }
+
+    public function create(Request $request, RentalAvailability $availability): View
+    {
+        $tanggal = $request->validate([
+            'tanggal_mulai' => [
+                'required_with:tanggal_kembali_rencana',
+                'nullable',
+                'date_format:Y-m-d',
+                'after_or_equal:today',
+            ],
+            'tanggal_kembali_rencana' => [
+                'required_with:tanggal_mulai',
+                'nullable',
+                'date_format:Y-m-d',
+                'after_or_equal:tanggal_mulai',
+            ],
+        ]);
+
         $perlengkapans = Perlengkapan::query()
             ->where('is_active', true)
             ->orderBy('nama')
             ->get();
 
-        return view('rentals.create', compact('perlengkapans'));
+        $sisaPerAlat = [];
+
+        if (isset($tanggal['tanggal_mulai'], $tanggal['tanggal_kembali_rencana'])) {
+            foreach ($perlengkapans as $alat) {
+                $sisaPerAlat[$alat->id] = $availability->available(
+                    $alat,
+                    $tanggal['tanggal_mulai'],
+                    $tanggal['tanggal_kembali_rencana']
+                );
+            }
+        }
+
+        return view('rentals.create', compact('perlengkapans', 'tanggal', 'sisaPerAlat'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, RentalAvailability $availability): RedirectResponse
     {
         $validated = $request->validate([
             'tanggal_mulai' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
@@ -55,11 +93,20 @@ class RentalController extends Controller
             }
         }
 
-        $mulai = CarbonImmutable::parse($validated['tanggal_mulai']);
-        $kembali = CarbonImmutable::parse($validated['tanggal_kembali_rencana']);
+        $tanggalMulai = $validated['tanggal_mulai'];
+        $tanggalKembali = $validated['tanggal_kembali_rencana'];
+        $mulai = CarbonImmutable::parse($tanggalMulai);
+        $kembali = CarbonImmutable::parse($tanggalKembali);
         $durasi = max(1, (int) $mulai->diffInDays($kembali));
 
-        DB::transaction(function () use ($request, $validated, $pilihan, $durasi) {
+        DB::transaction(function () use (
+            $request,
+            $availability,
+            $pilihan,
+            $tanggalMulai,
+            $tanggalKembali,
+            $durasi
+        ) {
             $perlengkapans = Perlengkapan::query()
                 ->where('is_active', true)
                 ->whereKey(array_keys($pilihan))
@@ -70,23 +117,26 @@ class RentalController extends Controller
             $totalSen = 0;
 
             foreach ($pilihan as $id => $jumlah) {
-                $perlengkapan = $perlengkapans->get($id);
+                $alat = $perlengkapans->get($id);
+                $jumlah = (int) $jumlah;
 
-                if ($perlengkapan === null) {
+                if ($alat === null) {
                     throw ValidationException::withMessages([
-                        'jumlah' => 'Salah satu perlengkapan sudah tidak aktif atau tidak tersedia.',
+                        "jumlah.$id" => 'Perlengkapan sudah tidak aktif atau tidak tersedia.',
                     ]);
                 }
 
-                if ((int) $jumlah > $perlengkapan->stok_tersedia) {
+                $sisa = $availability->available($alat, $tanggalMulai, $tanggalKembali);
+
+                if ($jumlah > $sisa) {
                     throw ValidationException::withMessages([
-                        "jumlah.$id" => "Stok {$perlengkapan->nama} saat ini tidak mencukupi.",
+                        "jumlah.$id" => "{$alat->nama} hanya tersedia {$sisa} unit pada tanggal pilihan.",
                     ]);
                 }
 
-                // Tarif dari model berbentuk desimal dua digit, misalnya "50000.00".
-                $tarifSen = (int) str_replace('.', '', $perlengkapan->tarif_harian);
-                $totalSen += $tarifSen * (int) $jumlah * $durasi;
+                // Tarif model berbentuk desimal dua digit, misalnya "50000.00".
+                $tarifSen = (int) str_replace('.', '', $alat->tarif_harian);
+                $totalSen += $tarifSen * $jumlah * $durasi;
 
                 if ($totalSen > 99_999_999_999_999) {
                     throw ValidationException::withMessages([
@@ -95,15 +145,15 @@ class RentalController extends Controller
                 }
 
                 $details[] = [
-                    'perlengkapan_id' => $perlengkapan->id,
-                    'jumlah' => (int) $jumlah,
-                    'tarif_harian' => $perlengkapan->tarif_harian,
+                    'perlengkapan_id' => $alat->id,
+                    'jumlah' => $jumlah,
+                    'tarif_harian' => $alat->tarif_harian,
                 ];
             }
 
             $rental = new Rental([
-                'tanggal_mulai' => $validated['tanggal_mulai'],
-                'tanggal_kembali_rencana' => $validated['tanggal_kembali_rencana'],
+                'tanggal_mulai' => $tanggalMulai,
+                'tanggal_kembali_rencana' => $tanggalKembali,
                 'total_biaya' => sprintf('%d.%02d', intdiv($totalSen, 100), $totalSen % 100),
             ]);
 
@@ -115,15 +165,5 @@ class RentalController extends Controller
         return redirect()
             ->route('rentals.index')
             ->with('status', 'Pengajuan sewa berhasil dikirim dan menunggu persetujuan.');
-    }
-
-    public function index(Request $request): View
-    {
-        $rentals = Rental::query()
-            ->where('user_id', $request->user()->id)
-            ->orderByDesc('id')
-            ->paginate(10);
-
-        return view('rentals.index', compact('rentals'));
     }
 }

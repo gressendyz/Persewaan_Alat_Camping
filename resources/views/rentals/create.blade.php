@@ -22,86 +22,66 @@
         </div>
     @endif
 
-    <div class="card">
-        @if ($perlengkapans->isEmpty())
-            <p>Belum ada perlengkapan aktif.</p>
-        @else
-            <form method="POST" action="{{ route('rentals.store') }}">
-                @csrf
+<div class="card">
+    <form method="GET" action="{{ route('rentals.create') }}">
+        <label for="tanggal_mulai">Tanggal mulai</label>
+        <input id="tanggal_mulai" name="tanggal_mulai" type="date"
+               value="{{ old('tanggal_mulai', $tanggal['tanggal_mulai'] ?? '') }}" required>
 
-                <div>
-                    <label for="tanggal_mulai">Tanggal mulai</label>
-                    <input
-                        id="tanggal_mulai"
-                        name="tanggal_mulai"
-                        type="date"
-                        value="{{ old('tanggal_mulai') }}"
-                        required
-                    >
-                </div>
+        <label for="tanggal_kembali_rencana">Tanggal kembali</label>
+        <input id="tanggal_kembali_rencana" name="tanggal_kembali_rencana" type="date"
+               value="{{ old('tanggal_kembali_rencana', $tanggal['tanggal_kembali_rencana'] ?? '') }}" required>
 
-                <div>
-                    <label for="tanggal_kembali_rencana">Tanggal kembali</label>
-                    <input
-                        id="tanggal_kembali_rencana"
-                        name="tanggal_kembali_rencana"
-                        type="date"
-                        value="{{ old('tanggal_kembali_rencana') }}"
-                        required
-                    >
-                </div>
+        <button type="submit">Cek Ketersediaan</button>
+    </form>
 
-                <h2>Pilih Perlengkapan</h2>
-                <p>Isi jumlah minimal 1 untuk perlengkapan yang ingin kamu sewa.</p>
+    @if ($perlengkapans->isEmpty())
+        <p>Belum ada perlengkapan aktif.</p>
+    @elseif (isset($tanggal['tanggal_mulai'], $tanggal['tanggal_kembali_rencana']))
+        <h2>Pilih Perlengkapan</h2>
+        <p>Hasil cek tanggal {{ $tanggal['tanggal_mulai'] }} sampai {{ $tanggal['tanggal_kembali_rencana'] }}.</p>
 
-                <div style="overflow-x: auto;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th scope="col">Perlengkapan</th>
-                                <th scope="col">Tarif per hari</th>
-                                <th scope="col">Stok saat ini</th>
-                                <th scope="col">Jumlah sewa</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($perlengkapans as $perlengkapan)
-                                <tr>
-                                    <th scope="row">{{ $perlengkapan->nama }}</th>
-                                    <td>
-                                        Rp{{ number_format($perlengkapan->tarif_harian, 2, ',', '.') }}
-                                    </td>
-                                    <td>{{ $perlengkapan->stok_tersedia }}</td>
-                                    <td>
-                                        @if ($perlengkapan->stok_tersedia > 0)
-                                            <input
-                                                name="jumlah[{{ $perlengkapan->id }}]"
-                                                type="number"
-                                                min="0"
-                                                max="{{ $perlengkapan->stok_tersedia }}"
-                                                step="1"
-                                                value="{{ old('jumlah.' . $perlengkapan->id, 0) }}"
-                                                aria-label="Jumlah sewa {{ $perlengkapan->nama }}"
-                                            >
-                                        @else
-                                            Stok habis
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+        <form method="POST" action="{{ route('rentals.store') }}">
+            @csrf
+            <input type="hidden" name="tanggal_mulai" value="{{ $tanggal['tanggal_mulai'] }}">
+            <input type="hidden" name="tanggal_kembali_rencana" value="{{ $tanggal['tanggal_kembali_rencana'] }}">
 
-                <button
-                    type="submit"
-                    @disabled(!$perlengkapans->contains('stok_tersedia', '>', 0))
-                >
-                    Ajukan Sewa
-                </button>
-            </form>
-        @endif
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Perlengkapan</th>
+                        <th scope="col">Tarif per hari</th>
+                        <th scope="col">Tersedia pada tanggal pilihan</th>
+                        <th scope="col">Jumlah sewa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($perlengkapans as $alat)
+                        @php($sisa = $sisaPerAlat[$alat->id])
 
-        <a href="{{ route('dashboard') }}">Kembali ke Dashboard</a>
-    </div>
+                        <tr>
+                            <th scope="row">{{ $alat->nama }}</th>
+                            <td>Rp{{ number_format($alat->tarif_harian, 2, ',', '.') }}</td>
+                            <td>{{ $sisa > 0 ? $sisa . ' unit' : 'Penuh' }}</td>
+                            <td>
+                                @if ($sisa > 0)
+                                    <input type="number" name="jumlah[{{ $alat->id }}]"
+                                           min="0" max="{{ $sisa }}" step="1"
+                                           value="{{ min($sisa, (int) old('jumlah.' . $alat->id, 0)) }}"
+                                           aria-label="Jumlah sewa {{ $alat->nama }}">
+                                @else
+                                    —
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+
+            <button type="submit" @disabled(max($sisaPerAlat) === 0)>Ajukan Sewa</button>
+        </form>
+    @endif
+
+    <a href="{{ route('dashboard') }}">Kembali ke Dashboard</a>
+</div>
 @endsection
