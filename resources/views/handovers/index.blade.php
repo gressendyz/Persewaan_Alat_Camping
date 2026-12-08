@@ -1,74 +1,95 @@
 @extends('app')
 
+@section('title', 'Serah Terima Alat')
+
 @section('content')
-    <div class="container py-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h3>Transaksi Serah Terima Alat (Handover)</h3>
-            <a href="{{ route('handovers.create') }}" class="btn btn-primary">+ Catat Serah Terima</a>
+    <div class="dashboard-header">
+        <h1 class="page-title">Serah Terima Alat (Handover)</h1>
+        <p class="page-description">Catat dan pantau penyerahan perlengkapan camping kepada penyewa.</p>
+    </div>
+
+    <div class="card">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+            <h2 style="margin: 0; color: #1f4d36;">Riwayat Serah Terima</h2>
+            <a href="{{ route('handovers.create') }}" class="btn" style="text-decoration: none;">
+                + Catat Serah Terima
+            </a>
         </div>
 
         @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-        @if (session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
+            <p role="status"
+                style="background: #dcfce7; color: #166534; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px;">
+                {{ session('success') }}
+            </p>
         @endif
 
-        <form method="GET" action="{{ route('handovers.index') }}" class="mb-3 d-flex gap-2">
-            <input type="text" name="search" value="{{ $search }}" class="form-control"
-                placeholder="Cari ID Penyewaan (Rental ID)...">
-            <button type="submit" class="btn btn-secondary">Cari</button>
+        @if (session('error'))
+            <p role="alert"
+                style="background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px;">
+                {{ session('error') }}
+            </p>
+        @endif
+
+        <form method="GET" action="{{ route('handovers.index') }}"
+            style="margin: 0 0 20px 0; padding: 0; background: none; box-shadow: none; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <input name="search" value="{{ $search }}" placeholder="Cari ID Penyewaan (Rental ID)..."
+                style="max-width: 320px; margin: 0;">
+            <button type="submit" class="btn" style="margin: 0;">Cari</button>
             @if ($search)
-                <a href="{{ route('handovers.index') }}" class="btn btn-outline-secondary">Reset</a>
+                <a href="{{ route('handovers.index') }}" style="margin-left: 4px;">Reset</a>
             @endif
         </form>
 
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped align-middle">
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
                 <thead>
-                    <tr>
-                        <th>ID Handover</th>
-                        <th>ID Penyewaan</th>
-                        <th>Waktu Serah Terima</th>
-                        <th>Cek Identitas</th>
-                        <th>Petugas Admin</th>
-                        <th>Total Unit</th>
-                        <th>Aksi</th>
+                    <tr style="background: #f6f3ea;">
+                        <th scope="col" style="padding: 14px;">ID Handover</th>
+                        <th scope="col" style="padding: 14px;">ID Penyewaan</th>
+                        <th scope="col" style="padding: 14px;">Waktu Serah Terima</th>
+                        <th scope="col" style="padding: 14px;">Cek Identitas</th>
+                        <th scope="col" style="padding: 14px;">Petugas Admin</th>
+                        <th scope="col" style="padding: 14px;">Total Unit</th>
+                        <th scope="col" style="padding: 14px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($handovers as $handover)
-                        <tr>
-                            <td class="fw-semibold">#HO-{{ str_pad($handover->id, 4, '0', STR_PAD_LEFT) }}</td>
-                            <td>Rental #{{ $handover->rental_id }}</td>
-                            <td>{{ $handover->handed_over_at->format('d M Y, H:i') }}</td>
-                            <td>
+                    @forelse ($handovers as $handover)
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 14px; font-weight: 600;">
+                                #HO-{{ str_pad($handover->id, 4, '0', STR_PAD_LEFT) }}
+                            </td>
+                            <td style="padding: 14px;">Rental #{{ $handover->rental_id }}</td>
+                            <td style="padding: 14px;">{{ $handover->handed_over_at->format('d M Y, H:i') }}</td>
+                            <td style="padding: 14px;">
                                 @if ($handover->identity_checked_at)
-                                    <span class="badge bg-success">
+                                    <span style="color: #166534; font-weight: 600;">
                                         Terverifikasi ({{ $handover->identity_checked_at->format('H:i') }})
                                     </span>
                                 @else
-                                    <span class="badge bg-warning text-dark">Belum Dicek</span>
+                                    <span style="color: #b45309;">Belum Dicek</span>
                                 @endif
                             </td>
-                            <td>{{ $handover->admin->name ?? '-' }}</td>
-                            <td>{{ $handover->details->sum('quantity') }} unit</td>
-                            <td>
-                                <a href="{{ route('handovers.show', $handover->id) }}"
-                                    class="btn btn-sm btn-info text-white">
-                                    Detail
-                                </a>
+                            <td style="padding: 14px;">{{ $handover->admin->name ?? '—' }}</td>
+                            <td style="padding: 14px;">{{ $handover->details->sum('quantity') }} unit</td>
+                            <td style="padding: 14px; white-space: nowrap;">
+                                <a href="{{ route('handovers.show', $handover->id) }}">Detail</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center">Belum ada data serah terima alat.</td>
+                            <td colspan="7" style="padding: 24px; text-align: center;">
+                                Belum ada data serah terima alat.
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
-        {{ $handovers->links() }}
+        <div style="margin-top: 16px;">
+            {{ $handovers->links() }}
+        </div>
     </div>
 @endsection
