@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RentalReturnController;
 use App\Http\Middleware\CheckRole;
 use Illuminate\Support\Facades\Route;
 
@@ -33,3 +34,8 @@ Route::get('/admin/akses-uji', function () {
 Route::view('/pengembalian/create', 'pengembalian.create')
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('pengembalian.create');
+
+Route::resource('admin/returns', RentalReturnController::class)
+    ->only(['index', 'create', 'store', 'show'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->names('admin.returns');
