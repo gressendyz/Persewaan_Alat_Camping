@@ -38,6 +38,13 @@
                 <strong>Tinjau Pengajuan →</strong>
             </a>
 
+            <a href="{{ route('payment-methods.index') }}"
+               class="card"
+               style="text-decoration: none; color: inherit; display: block;">
+                <h3>💳 Metode Pembayaran</h3>
+                <p>Kelola metode pembayaran yang tersedia untuk transaksi penyewaan perlengkapan camping.</p>
+            </a>
+
             <div class="card">
                 <h3>👥 Informasi Pengguna</h3>
                 <p>Lihat informasi dan aktivitas pengguna dalam sistem CampRent.</p>

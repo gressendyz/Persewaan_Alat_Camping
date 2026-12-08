@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PerlengkapanController;
 use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\RentalController;
+use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\Admin\RentalReviewController;
 
 Route::get('/', function () {
@@ -47,6 +48,10 @@ Route::resource('admin/perlengkapan', PerlengkapanController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
     ->middleware(['auth', CheckRole::class . ':admin']);
 
+Route::resource('admin/payment-methods', PaymentMethodController::class)
+    ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->names('payment-methods'); // Menentukan nama route agar konsisten
 Route::resource('admin/handovers', HandoverController::class)
     ->only(['index', 'create', 'store', 'show'])
     ->middleware(['auth', CheckRole::class . ':admin']);
