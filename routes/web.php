@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PerlengkapanController;
+use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\RentalController;
 use App\Http\Controllers\Admin\RentalReviewController;
 
@@ -46,6 +47,9 @@ Route::resource('admin/perlengkapan', PerlengkapanController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
     ->middleware(['auth', CheckRole::class . ':admin']);
 
+Route::resource('admin/handovers', HandoverController::class)
+    ->only(['index', 'create', 'store', 'show'])
+    ->middleware(['auth', CheckRole::class . ':admin']);
 Route::get('/pengajuan-sewa/buat', [RentalController::class, 'create'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('rentals.create');
