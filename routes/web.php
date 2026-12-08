@@ -1,11 +1,14 @@
 <?php
 
-use App\Http\Controllers\PaymentMethodController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CategoryController;
 use App\Http\Middleware\CheckRole;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PerlengkapanController;
+use App\Http\Controllers\HandoverController;
+use App\Http\Controllers\RentalController;
+use App\Http\Controllers\PaymentMethodController;
+use App\Http\Controllers\Admin\RentalReviewController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -49,3 +52,25 @@ Route::resource('admin/payment-methods', PaymentMethodController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->names('payment-methods'); // Menentukan nama route agar konsisten
+Route::resource('admin/handovers', HandoverController::class)
+    ->only(['index', 'create', 'store', 'show'])
+    ->middleware(['auth', CheckRole::class . ':admin']);
+Route::get('/pengajuan-sewa/buat', [RentalController::class, 'create'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rentals.create');
+Route::post('/pengajuan-sewa', [RentalController::class, 'store'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rentals.store');
+Route::get('/pengajuan-sewa', [RentalController::class, 'index'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rentals.index');
+
+Route::get('/admin/pengajuan-sewa', [RentalReviewController::class, 'index'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('admin.rentals.index');
+Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
+    RentalReviewController::class,
+    'updateDecision',
+])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('admin.rentals.decision');

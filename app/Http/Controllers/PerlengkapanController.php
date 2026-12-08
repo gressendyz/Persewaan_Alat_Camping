@@ -27,7 +27,7 @@ class PerlengkapanController extends Controller
 
     public function create()
     {
-        $categories = Category::where('is_active', true)->get();
+        $categories = Category::orderBy('name')->get();
         return view('perlengkapan.create', compact('categories'));
     }
 
@@ -59,7 +59,7 @@ class PerlengkapanController extends Controller
 
     public function edit(Perlengkapan $perlengkapan)
     {
-        $categories = Category::where('is_active', true)->get();
+        $categories = Category::orderBy('name')->get();
         return view('perlengkapan.edit', compact('perlengkapan', 'categories'));
     }
 
