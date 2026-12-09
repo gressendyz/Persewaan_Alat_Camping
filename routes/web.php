@@ -57,7 +57,8 @@ Route::resource('admin/payment-methods', PaymentMethodController::class)
     ->names('payment-methods'); // Menentukan nama route agar konsisten
 Route::resource('admin/handovers', HandoverController::class)
     ->only(['index', 'create', 'store', 'show'])
-    ->middleware(['auth', CheckRole::class . ':admin']);
+    ->middleware(['auth', CheckRole::class . ':admin,petugas']);
+
 Route::get('/pengajuan-sewa/buat', [RentalController::class, 'create'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('rentals.create');
@@ -73,8 +74,7 @@ Route::get('/admin/pengajuan-sewa', [RentalReviewController::class, 'index'])
     ->name('admin.rentals.index');
 Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
     RentalReviewController::class,
-    'updateDecision',
-])
+    'updateDecision',])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rentals.decision');
 
