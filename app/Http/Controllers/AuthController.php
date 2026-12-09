@@ -30,6 +30,10 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        if ($request->user()->role?->name === 'penyewa') {
+            return redirect()->route('categories.browse');
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 
