@@ -40,8 +40,8 @@
                             (batas kembali {{ $item->tanggal_kembali_rencana->format('d M Y') }})
                         </option>
                     @endforeach
-                </select>
-                <button type="submit" class="btn btn-outline">Tampilkan Alat</button>
+                </select><button type="submit" class="btn">Tampilkan Alat</button>
+
             </form>
 
             {{-- Langkah 2: isi kondisi alat --}}
@@ -129,8 +129,8 @@
                     </div>
 
                     <div style="display: flex; justify-content: flex-end; gap: 12px;">
-                        <a href="{{ route('rental-returns.index') }}" class="btn btn-outline"
-                            style="text-decoration: none;">Batal</a>
+                        <a href="{{ route('rental-returns.index') }}" class="btn"
+                            style="text-decoration: none; background: #fff; color: #1f4d36 !important; border: 1px solid #1f4d36;">Batal</a>
                         <button type="submit" class="btn">Simpan Pengembalian</button>
                     </div>
                 </form>
