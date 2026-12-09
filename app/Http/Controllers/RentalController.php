@@ -39,7 +39,7 @@ class RentalController extends Controller
                 'date_format:Y-m-d',
                 'after_or_equal:tanggal_mulai',
             ],
-        ]);
+        ], $this->validationMessages());
 
         $perlengkapans = Perlengkapan::query()
             ->where('is_active', true)
@@ -72,7 +72,7 @@ class RentalController extends Controller
             ],
             'jumlah' => ['required', 'array'],
             'jumlah.*' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
-        ]);
+        ], $this->validationMessages());
 
         $pilihan = array_filter(
             $validated['jumlah'],
@@ -187,4 +187,25 @@ class RentalController extends Controller
             ->route('payments.customer.create', $rental)
             ->with('status', 'Pesanan berhasil dibuat. Silakan lanjutkan pembayaran.');
     }
+
+    private function validationMessages(): array
+{
+    return [
+        'tanggal_mulai.required' => 'Tanggal mulai wajib diisi.',
+        'tanggal_mulai.required_with' => 'Tanggal mulai wajib diisi.',
+        'tanggal_mulai.date_format' => 'Tanggal mulai tidak valid.',
+        'tanggal_mulai.after_or_equal' => 'Tanggal mulai sewa harus hari ini atau setelahnya.',
+
+        'tanggal_kembali_rencana.required' => 'Tanggal kembali wajib diisi.',
+        'tanggal_kembali_rencana.required_with' => 'Tanggal kembali wajib diisi.',
+        'tanggal_kembali_rencana.date_format' => 'Tanggal kembali tidak valid.',
+        'tanggal_kembali_rencana.after_or_equal' => 'Tanggal kembali harus sama dengan atau setelah tanggal mulai sewa.',
+
+        'jumlah.required' => 'Pilih minimal satu perlengkapan.',
+        'jumlah.array' => 'Pilihan perlengkapan tidak valid.',
+        'jumlah.*.integer' => 'Jumlah sewa harus berupa bilangan bulat.',
+        'jumlah.*.min' => 'Jumlah sewa tidak boleh kurang dari 0.',
+        'jumlah.*.max' => 'Jumlah sewa melebihi batas yang diizinkan.',
+    ];
+}
 }
