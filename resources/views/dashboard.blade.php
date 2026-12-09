@@ -92,6 +92,18 @@
                 <p>Nikmati kemudahan menyewa perlengkapan untuk kegiatan camping dan outdoor.</p>
             </div>
         </section>
+
+        @elseif ($role === 'petugas')
+        <section class="dashboard-header">
+            <h1 class="page-title">Dashboard Petugas</h1>
+        </section>
+
+        <section class="features">
+            <a href="{{ route('handovers.index') }}" class="card">
+                <h3>Serah Terima Alat</h3>
+                <p>Catat penyerahan alat kepada penyewa.</p>
+            </a>
+        </section>
     @else
         <div class="card">
             <h2>Akses Dashboard Belum Tersedia</h2>
