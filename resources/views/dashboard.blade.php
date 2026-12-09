@@ -38,6 +38,13 @@
                 <strong>Tinjau Pengajuan →</strong>
             </a>
 
+            <a href="{{ route('payment-methods.index') }}"
+               class="card"
+               style="text-decoration: none; color: inherit; display: block;">
+                <h3>💳 Metode Pembayaran</h3>
+                <p>Kelola metode pembayaran yang tersedia untuk transaksi penyewaan perlengkapan camping.</p>
+            </a>
+
             <div class="card">
                 <h3>👥 Informasi Pengguna</h3>
                 <p>Lihat informasi dan aktivitas pengguna dalam sistem CampRent.</p>
@@ -84,6 +91,18 @@
                 <h3>🏕️ Layanan CampRent</h3>
                 <p>Nikmati kemudahan menyewa perlengkapan untuk kegiatan camping dan outdoor.</p>
             </div>
+        </section>
+
+        @elseif ($role === 'petugas')
+        <section class="dashboard-header">
+            <h1 class="page-title">Dashboard Petugas</h1>
+        </section>
+
+        <section class="features">
+            <a href="{{ route('handovers.index') }}" class="card">
+                <h3>Serah Terima Alat</h3>
+                <p>Catat penyerahan alat kepada penyewa.</p>
+            </a>
         </section>
     @else
         <div class="card">

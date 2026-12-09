@@ -39,7 +39,7 @@ class RentalController extends Controller
                 'date_format:Y-m-d',
                 'after_or_equal:tanggal_mulai',
             ],
-        ]);
+        ], $this->validationMessages());
 
         $perlengkapans = Perlengkapan::query()
             ->where('is_active', true)
@@ -72,7 +72,7 @@ class RentalController extends Controller
             ],
             'jumlah' => ['required', 'array'],
             'jumlah.*' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
-        ]);
+        ], $this->validationMessages());
 
         $pilihan = array_filter(
             $validated['jumlah'],
@@ -95,11 +95,13 @@ class RentalController extends Controller
 
         $tanggalMulai = $validated['tanggal_mulai'];
         $tanggalKembali = $validated['tanggal_kembali_rencana'];
+
         $mulai = CarbonImmutable::parse($tanggalMulai);
         $kembali = CarbonImmutable::parse($tanggalKembali);
+
         $durasi = max(1, (int) $mulai->diffInDays($kembali));
 
-        DB::transaction(function () use (
+        $rental = DB::transaction(function () use (
             $request,
             $availability,
             $pilihan,
@@ -107,9 +109,12 @@ class RentalController extends Controller
             $tanggalKembali,
             $durasi
         ) {
+            // Mengunci data perlengkapan agar tidak dipesan bersamaan melebihi stok
             $perlengkapans = Perlengkapan::query()
                 ->where('is_active', true)
                 ->whereKey(array_keys($pilihan))
+                ->orderBy('id')
+                ->lockForUpdate()
                 ->get()
                 ->keyBy('id');
 
@@ -126,7 +131,12 @@ class RentalController extends Controller
                     ]);
                 }
 
-                $sisa = $availability->available($alat, $tanggalMulai, $tanggalKembali);
+                // Memeriksa ulang stok setelah data perlengkapan dikunci
+                $sisa = $availability->available(
+                    $alat,
+                    $tanggalMulai,
+                    $tanggalKembali
+                );
 
                 if ($jumlah > $sisa) {
                     throw ValidationException::withMessages([
@@ -134,7 +144,7 @@ class RentalController extends Controller
                     ]);
                 }
 
-                // Tarif model berbentuk desimal dua digit, misalnya "50000.00".
+                // Tarif model berbentuk desimal dua digit
                 $tarifSen = (int) str_replace('.', '', $alat->tarif_harian);
                 $totalSen += $tarifSen * $jumlah * $durasi;
 
@@ -154,16 +164,48 @@ class RentalController extends Controller
             $rental = new Rental([
                 'tanggal_mulai' => $tanggalMulai,
                 'tanggal_kembali_rencana' => $tanggalKembali,
-                'total_biaya' => sprintf('%d.%02d', intdiv($totalSen, 100), $totalSen % 100),
+                'total_biaya' => sprintf(
+                    '%d.%02d',
+                    intdiv($totalSen, 100),
+                    $totalSen % 100
+                ),
             ]);
 
             $rental->user()->associate($request->user());
+
+            // Menentukan status awal dan batas waktu pembayaran
+            $rental->status = 'menunggu_pembayaran';
+            $rental->expires_at = now()->addMinutes(5);
+
             $rental->save();
             $rental->details()->createMany($details);
+
+            return $rental;
         });
 
         return redirect()
-            ->route('rentals.index')
-            ->with('status', 'Pengajuan sewa berhasil dikirim dan menunggu persetujuan.');
+            ->route('payments.customer.create', $rental)
+            ->with('status', 'Pesanan berhasil dibuat. Silakan lanjutkan pembayaran.');
     }
+
+    private function validationMessages(): array
+{
+    return [
+        'tanggal_mulai.required' => 'Tanggal mulai wajib diisi.',
+        'tanggal_mulai.required_with' => 'Tanggal mulai wajib diisi.',
+        'tanggal_mulai.date_format' => 'Tanggal mulai tidak valid.',
+        'tanggal_mulai.after_or_equal' => 'Tanggal mulai sewa harus hari ini atau setelahnya.',
+
+        'tanggal_kembali_rencana.required' => 'Tanggal kembali wajib diisi.',
+        'tanggal_kembali_rencana.required_with' => 'Tanggal kembali wajib diisi.',
+        'tanggal_kembali_rencana.date_format' => 'Tanggal kembali tidak valid.',
+        'tanggal_kembali_rencana.after_or_equal' => 'Tanggal kembali harus sama dengan atau setelah tanggal mulai sewa.',
+
+        'jumlah.required' => 'Pilih minimal satu perlengkapan.',
+        'jumlah.array' => 'Pilihan perlengkapan tidak valid.',
+        'jumlah.*.integer' => 'Jumlah sewa harus berupa bilangan bulat.',
+        'jumlah.*.min' => 'Jumlah sewa tidak boleh kurang dari 0.',
+        'jumlah.*.max' => 'Jumlah sewa melebihi batas yang diizinkan.',
+    ];
+}
 }
