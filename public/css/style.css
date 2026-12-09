@@ -1,8 +1,3 @@
-
-/* =========================================
-   CAMPRENT - OUTDOOR STORE DESIGN SYSTEM
-========================================= */
-
 :root {
     --store-green: #174d38;
     --store-green-light: #286b4d;
@@ -11,7 +6,7 @@
     --store-brown: #a96e3d;
     --store-ink: #26342c;
     --store-muted: #777f77;
-    --store-white: #ffffff;
+    --store-white: #fff;
 }
 
 body {
@@ -31,12 +26,12 @@ h1, h2, h3, .store-brand {
 }
 
 /* NAVBAR */
-
 .store-navbar {
     position: sticky;
     top: 0;
-    z-index: 100;
-    background: rgba(255,255,255,0.96);
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255,255,255,.96);
     border-bottom: 1px solid #eae9e2;
     backdrop-filter: blur(12px);
 }
@@ -66,9 +61,7 @@ h1, h2, h3, .store-brand {
     color: var(--store-brown);
 }
 
-.store-brand-icon {
-    font-size: 28px;
-}
+.store-brand-icon { font-size: 28px; }
 
 .store-nav-links {
     display: flex;
@@ -81,12 +74,10 @@ h1, h2, h3, .store-brand {
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
-    transition: 0.2s;
+    transition: .2s;
 }
 
-.store-nav-links > a:hover {
-    color: var(--store-brown);
-}
+.store-nav-links > a:hover { color: var(--store-brown); }
 
 .store-nav-links .store-nav-button {
     padding: 11px 20px;
@@ -106,9 +97,7 @@ h1, h2, h3, .store-brand {
     font-weight: 700;
 }
 
-.store-logout-form {
-    margin: 0;
-}
+.store-logout-form { margin: 0; }
 
 .store-logout-button {
     padding: 9px 16px;
@@ -121,14 +110,13 @@ h1, h2, h3, .store-brand {
 }
 
 /* HERO */
-
 .store-hero {
     max-width: 1240px;
     min-height: 520px;
     margin: 35px auto 0;
     padding: 55px 45px;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.05fr .95fr;
     align-items: center;
     gap: 40px;
     border-radius: 18px;
@@ -136,9 +124,7 @@ h1, h2, h3, .store-brand {
     overflow: hidden;
 }
 
-.store-hero-content {
-    max-width: 570px;
-}
+.store-hero-content { max-width: 570px; }
 
 .store-eyebrow {
     display: inline-block;
@@ -152,15 +138,13 @@ h1, h2, h3, .store-brand {
 .store-hero h1 {
     margin: 0 0 20px;
     color: var(--store-green);
-    font-size: clamp(36px, 4.2vw, 55px);
+    font-size: clamp(36px,4.2vw,55px);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -2px;
 }
 
-.store-hero h1 span {
-    color: var(--store-brown);
-}
+.store-hero h1 span { color: var(--store-brown); }
 
 .store-hero-content > p {
     max-width: 490px;
@@ -187,7 +171,7 @@ h1, h2, h3, .store-brand {
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .store-primary-button {
@@ -228,7 +212,6 @@ h1, h2, h3, .store-brand {
 }
 
 /* HERO VISUAL */
-
 .store-hero-visual {
     position: relative;
     min-height: 390px;
@@ -237,9 +220,7 @@ h1, h2, h3, .store-brand {
     flex-direction: column;
     justify-content: space-between;
     border-radius: 15px;
-    background:
-        radial-gradient(ellipse at 70% 25%, #d7c7a6 0%, transparent 40%),
-        linear-gradient(145deg, #71866d, #294f3d 70%);
+    background: radial-gradient(ellipse at 70% 25%,#d7c7a6 0%,transparent 40%),linear-gradient(145deg,#71866d,#294f3d 70%);
     overflow: hidden;
 }
 
@@ -251,18 +232,16 @@ h1, h2, h3, .store-brand {
     color: white;
 }
 
-.store-visual-label > span {
-    font-size: 30px;
-}
+.store-visual-label > span { font-size: 30px; }
 
 .store-visual-label strong,
-.store-visual-label small {
+.store-visual-label small,
+.store-visual-caption strong,
+.store-visual-caption span {
     display: block;
 }
 
-.store-visual-label strong {
-    font-size: 13px;
-}
+.store-visual-label strong { font-size: 13px; }
 
 .store-visual-label small {
     margin-top: 3px;
@@ -282,14 +261,14 @@ h1, h2, h3, .store-brand {
     position: absolute;
     top: -30px;
     font-size: 155px;
-    opacity: 0.85;
+    opacity: .85;
 }
 
 .store-tent {
     z-index: 2;
     margin-top: 65px;
     font-size: 130px;
-    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,.2));
 }
 
 .store-tree {
@@ -302,21 +281,14 @@ h1, h2, h3, .store-brand {
 .store-visual-caption {
     z-index: 2;
     padding: 15px;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,.2);
     border-radius: 9px;
-    background: rgba(15,40,27,0.4);
+    background: rgba(15,40,27,.4);
     color: white;
     backdrop-filter: blur(8px);
 }
 
-.store-visual-caption strong,
-.store-visual-caption span {
-    display: block;
-}
-
-.store-visual-caption strong {
-    font-size: 16px;
-}
+.store-visual-caption strong { font-size: 16px; }
 
 .store-visual-caption span {
     margin-top: 4px;
@@ -325,13 +297,12 @@ h1, h2, h3, .store-brand {
 }
 
 /* BENEFITS */
-
 .store-benefits {
     max-width: 1240px;
     margin: 28px auto 65px;
     padding: 22px 30px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 25px;
     border: 1px solid #eceae1;
     border-radius: 12px;
@@ -344,14 +315,10 @@ h1, h2, h3, .store-brand {
     gap: 14px;
 }
 
-.store-benefits > div > span {
-    font-size: 29px;
-}
+.store-benefits > div > span { font-size: 29px; }
 
 .store-benefits strong,
-.store-benefits small {
-    display: block;
-}
+.store-benefits small { display: block; }
 
 .store-benefits strong {
     color: var(--store-green);
@@ -365,7 +332,6 @@ h1, h2, h3, .store-brand {
 }
 
 /* SECTION */
-
 .store-section {
     max-width: 1240px;
     margin: 0 auto 80px;
@@ -381,15 +347,13 @@ h1, h2, h3, .store-brand {
 }
 
 .store-section-heading .store-eyebrow,
-.store-how-heading .store-eyebrow {
-    margin-bottom: 8px;
-}
+.store-how-heading .store-eyebrow { margin-bottom: 8px; }
 
 .store-section-heading h2,
 .store-how-heading h2 {
     margin: 0 0 10px;
     color: var(--store-green);
-    font-size: clamp(24px, 3vw, 34px);
+    font-size: clamp(24px,3vw,34px);
     letter-spacing: -1px;
 }
 
@@ -408,10 +372,9 @@ h1, h2, h3, .store-brand {
 }
 
 /* CATEGORY */
-
 .store-category-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     gap: 18px;
 }
 
@@ -420,12 +383,12 @@ h1, h2, h3, .store-brand {
     border-radius: 12px;
     background: white;
     overflow: hidden;
-    transition: 0.25s;
+    transition: .25s;
 }
 
 .store-category-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(25,60,40,0.09);
+    box-shadow: 0 12px 25px rgba(25,60,40,.09);
 }
 
 .store-category-image {
@@ -436,25 +399,12 @@ h1, h2, h3, .store-brand {
     font-size: 75px;
 }
 
-.category-tent {
-    background: #e6eadc;
-}
+.category-tent { background: #e6eadc; }
+.category-bag { background: #eee3d4; }
+.category-sleep { background: #e4e9e7; }
+.category-cook { background: #f0e8d8; }
 
-.category-bag {
-    background: #eee3d4;
-}
-
-.category-sleep {
-    background: #e4e9e7;
-}
-
-.category-cook {
-    background: #f0e8d8;
-}
-
-.store-category-info {
-    padding: 19px;
-}
+.store-category-info { padding: 19px; }
 
 .store-category-info > span {
     color: var(--store-brown);
@@ -476,7 +426,6 @@ h1, h2, h3, .store-brand {
 }
 
 /* HOW IT WORKS */
-
 .store-how-section {
     padding: 65px 25px;
     background: #f0eee5;
@@ -492,7 +441,7 @@ h1, h2, h3, .store-brand {
     max-width: 1120px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 20px;
 }
 
@@ -509,7 +458,7 @@ h1, h2, h3, .store-brand {
     top: 20px;
     right: 22px;
     color: #d9dcd2;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Manrope',sans-serif;
     font-size: 27px;
     font-weight: 800;
 }
@@ -533,7 +482,6 @@ h1, h2, h3, .store-brand {
 }
 
 /* CTA */
-
 .store-cta {
     max-width: 1240px;
     margin: 65px auto;
@@ -547,9 +495,7 @@ h1, h2, h3, .store-brand {
     color: white;
 }
 
-.store-cta .store-eyebrow {
-    color: #d8b78d;
-}
+.store-cta .store-eyebrow { color: #d8b78d; }
 
 .store-cta h2 {
     max-width: 650px;
@@ -583,7 +529,6 @@ h1, h2, h3, .store-brand {
 }
 
 /* FOOTER */
-
 .store-footer {
     padding: 40px 25px 20px;
     background: #173d2e;
@@ -597,7 +542,7 @@ h1, h2, h3, .store-brand {
 
 .store-footer-brand {
     color: white;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Manrope',sans-serif;
     font-size: 23px;
     font-weight: 800;
     text-decoration: none;
@@ -616,159 +561,12 @@ h1, h2, h3, .store-brand {
     display: flex;
     justify-content: space-between;
     gap: 15px;
-    border-top: 1px solid rgba(255,255,255,0.15);
+    border-top: 1px solid rgba(255,255,255,.15);
     color: #c7d5ca;
     font-size: 11px;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-    .store-hero {
-        margin: 20px 20px 0;
-        padding: 35px;
-        grid-template-columns: 1fr;
-    }
-
-    .store-hero-visual {
-        min-height: 330px;
-    }
-
-    .store-benefits {
-        margin: 25px 20px 55px;
-    }
-
-    .store-section {
-        padding: 0 20px;
-    }
-
-    .store-category-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .store-cta {
-        margin: 50px 20px;
-    }
-}
-
-@media (max-width: 600px) {
-    .store-nav-inner {
-        padding: 13px 18px;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .store-nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 13px;
-    }
-
-    .store-nav-links > a {
-        font-size: 12px;
-    }
-
-    .store-user {
-        display: none;
-    }
-
-    .store-hero {
-        margin: 15px 12px 0;
-        padding: 27px 21px;
-    }
-
-    .store-hero h1 {
-        font-size: 35px;
-        letter-spacing: -1.5px;
-    }
-
-    .store-hero-content > p {
-        font-size: 14px;
-    }
-
-    .store-hero-note {
-        gap: 10px;
-        font-size: 10px;
-    }
-
-    .store-hero-visual {
-        min-height: 280px;
-    }
-
-    .store-mountain {
-        font-size: 120px;
-    }
-
-    .store-tent {
-        font-size: 100px;
-    }
-
-    .store-benefits {
-        margin: 20px 12px 45px;
-        padding: 20px;
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .store-section {
-        padding: 0 12px;
-        margin-bottom: 50px;
-    }
-
-    .store-section-heading {
-        align-items: start;
-        flex-direction: column;
-    }
-
-    .store-category-grid {
-        gap: 12px;
-    }
-
-    .store-category-image {
-        min-height: 125px;
-        font-size: 55px;
-    }
-
-    .store-category-info {
-        padding: 13px;
-    }
-
-    .store-category-info h3 {
-        font-size: 14px;
-    }
-
-    .store-category-info p {
-        font-size: 11px;
-    }
-
-    .store-how-section {
-        padding: 45px 16px;
-    }
-
-    .store-how-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .store-cta {
-        margin: 40px 12px;
-        padding: 28px 22px;
-        align-items: start;
-        flex-direction: column;
-    }
-
-    .store-cta h2 {
-        font-size: 23px;
-    }
-
-    .store-footer-bottom {
-        flex-direction: column;
-    }
-}
-
-/* =================================
-   CAMPRENT - REAL PRODUCT PHOTOS
-================================= */
-
+/* REAL PRODUCT PHOTOS */
 .store-hero-photo {
     grid-template-columns: 1fr 1fr;
     gap: 35px;
@@ -797,47 +595,52 @@ h1, h2, h3, .store-brand {
     bottom: 18px;
     padding: 17px 20px;
     border-radius: 9px;
-    background: rgba(23, 61, 46, 0.83);
+    background: rgba(23,61,46,.83);
     color: white;
     backdrop-filter: blur(8px);
 }
 
 .store-photo-caption span,
-.store-photo-caption strong {
-    display: block;
-}
+.store-photo-caption strong { display: block; }
 
 .store-photo-caption span {
-    font-size: 10px;
-    letter-spacing: 2px;
     margin-bottom: 5px;
     color: #d9c6a3;
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
 .store-photo-caption strong {
     font-size: 19px;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Manrope',sans-serif;
 }
 
 /* PRODUCT GRID */
-
 .store-product-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 18px;
 }
 
 .store-product-card {
-    background: #fff;
-    border: 1px solid #eaece6;
-    border-radius: 12px;
+    display: block;
+    min-width: 0;
     overflow: hidden;
-    transition: 0.25s ease;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .25s ease,box-shadow .25s ease;
 }
 
 .store-product-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(23, 77, 56, 0.09);
+    box-shadow: 0 10px 25px rgba(23,77,56,.09);
+}
+
+.store-product-card:focus-visible {
+    outline: 3px solid var(--store-green-light);
+    outline-offset: 4px;
 }
 
 .store-product-image {
@@ -850,10 +653,11 @@ h1, h2, h3, .store-brand {
 
 .store-product-image img {
     width: 100%;
+    max-width: 100%;
     height: 100%;
     display: block;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    transition: transform .3s ease;
 }
 
 .store-product-card:hover .store-product-image img {
@@ -866,19 +670,17 @@ h1, h2, h3, .store-brand {
     left: 12px;
     padding: 5px 9px;
     border-radius: 4px;
-    background: #174d38;
+    background: var(--store-green);
     color: white;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
 }
 
-.store-product-info {
-    padding: 17px;
-}
+.store-product-info { padding: 17px; }
 
 .store-product-category {
-    color: #a96e3d;
+    color: var(--store-brown);
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -886,66 +688,18 @@ h1, h2, h3, .store-brand {
 
 .store-product-info h3 {
     margin: 7px 0;
-    color: #174d38;
+    color: var(--store-green);
     font-size: 16px;
 }
 
 .store-product-info p {
     margin: 0;
-    color: #777f77;
+    color: var(--store-muted);
     font-size: 12px;
     line-height: 1.7;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-    .store-product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .store-hero-photo {
-        grid-template-columns: 1fr;
-    }
-
-    .store-hero-photo-wrap {
-        height: 330px;
-    }
-}
-
-@media (max-width: 600px) {
-    .store-product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .store-product-image {
-        height: 165px;
-        padding: 8px;
-    }
-
-    .store-product-info {
-        padding: 12px;
-    }
-
-    .store-product-info h3 {
-        font-size: 14px;
-    }
-
-    .store-product-info p {
-        font-size: 11px;
-    }
-
-    .store-hero-photo-wrap {
-        height: 250px;
-    }
-}
-
-
-/* =========================================
-   PAYMENT METHODS - ADMIN
-========================================= */
-
+/* PAYMENT METHODS - ADMIN */
 .dashboard-header {
     max-width: 1240px;
     margin: 35px auto 25px;
@@ -953,14 +707,14 @@ h1, h2, h3, .store-brand {
 }
 
 .page-title {
-    color: #174d38;
+    margin-bottom: 10px;
+    color: var(--store-green);
     font-size: 32px;
     font-weight: 800;
-    margin-bottom: 10px;
 }
 
 .page-description {
-    color: #777f77;
+    color: var(--store-muted);
     font-size: 14px;
 }
 
@@ -968,10 +722,10 @@ h1, h2, h3, .store-brand {
     max-width: 1190px;
     margin: 0 auto 50px;
     padding: 28px;
-    background: #fff;
+    background: white;
     border: 1px solid #eaece6;
     border-radius: 14px;
-    box-shadow: 0 5px 20px rgba(23, 77, 56, 0.05);
+    box-shadow: 0 5px 20px rgba(23,77,56,.05);
 }
 
 .payment-header {
@@ -983,7 +737,7 @@ h1, h2, h3, .store-brand {
 }
 
 .payment-header h2 {
-    color: #174d38;
+    color: var(--store-green);
     font-size: 21px;
 }
 
@@ -992,7 +746,7 @@ h1, h2, h3, .store-brand {
     padding: 10px 17px;
     border: none;
     border-radius: 7px;
-    background: #174d38;
+    background: var(--store-green);
     color: white;
     text-decoration: none;
     font-size: 13px;
@@ -1014,19 +768,15 @@ h1, h2, h3, .store-brand {
     border-radius: 7px;
 }
 
-.payment-search-form .btn-small {
-    padding: 9px 17px;
-}
+.payment-search-form .btn-small { padding: 9px 17px; }
 
 .payment-search-form .btn-reset {
     padding: 9px 12px;
-    color: #174d38;
+    color: var(--store-green);
     text-decoration: none;
 }
 
-.payment-table-wrapper {
-    overflow-x: auto;
-}
+.payment-table-wrapper { overflow-x: auto; }
 
 .payment-table {
     width: 100%;
@@ -1036,7 +786,7 @@ h1, h2, h3, .store-brand {
 .payment-table th {
     padding: 14px;
     background: #f3f5ef;
-    color: #174d38;
+    color: var(--store-green);
     text-align: left;
     font-size: 13px;
 }
@@ -1048,9 +798,7 @@ h1, h2, h3, .store-brand {
     font-size: 13px;
 }
 
-.payment-table tbody tr:hover {
-    background: #fafbf8;
-}
+.payment-table tbody tr:hover { background: #fafbf8; }
 
 .status-active,
 .status-inactive {
@@ -1071,9 +819,7 @@ h1, h2, h3, .store-brand {
     color: #a33b32;
 }
 
-.payment-actions {
-    white-space: nowrap;
-}
+.payment-actions { white-space: nowrap; }
 
 .btn-action-edit,
 .btn-action-delete {
@@ -1088,7 +834,7 @@ h1, h2, h3, .store-brand {
 
 .btn-action-edit {
     background: #e9f0e9;
-    color: #174d38;
+    color: var(--store-green);
 }
 
 .btn-action-delete {
@@ -1105,48 +851,27 @@ h1, h2, h3, .store-brand {
 .payment-empty {
     padding: 30px !important;
     text-align: center;
-    color: #777f77;
+    color: var(--store-muted);
 }
 
-.payment-pagination {
-    margin-top: 22px;
-}
+.payment-pagination { margin-top: 22px; }
 
-@media (max-width: 700px) {
-    .payment-card {
-        margin: 15px;
-        padding: 17px;
-    }
-
-    .payment-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .payment-search-form {
-        flex-wrap: wrap;
-    }
-}
-
-/* =================
-    LOGIN PAGE
-==================== */
-
-    .camprent-login {
-    padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 5vw, 4rem);
+/* LOGIN PAGE */
+.camprent-login {
+    padding: clamp(2rem,5vw,4.5rem) clamp(1rem,5vw,4rem);
     background: #f7f4ec;
-    font-family: "DM Sans", sans-serif;
+    font-family: 'DM Sans',sans-serif;
 }
 
 .camprent-login__card {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     max-width: 72rem;
     min-height: 30rem;
     margin-inline: auto;
     overflow: hidden;
     border-radius: 1.5rem;
-    background: #fff;
+    background: white;
     box-shadow: 0 16px 40px rgb(22 60 45 / 8%);
 }
 
@@ -1156,7 +881,7 @@ h1, h2, h3, .store-brand {
     display: flex;
     align-items: center;
     overflow: hidden;
-    padding: clamp(2rem, 4vw, 3.75rem);
+    padding: clamp(2rem,4vw,3.75rem);
     background: #203d2e;
     color: #fffaf0;
 }
@@ -1164,34 +889,30 @@ h1, h2, h3, .store-brand {
 .camprent-login__visual::before,
 .camprent-login__visual::after {
     position: absolute;
-    content: "";
+    content: '';
     pointer-events: none;
 }
 
 .camprent-login__visual::before {
     z-index: -2;
     inset: -12px;
-    background: var(--login-photo) center / cover no-repeat;
+    background: var(--login-photo) center/cover no-repeat;
     filter: blur(5px);
 }
 
 .camprent-login__visual::after {
     z-index: -1;
     inset: 0;
-    background: linear-gradient(
-        110deg,
-        rgb(15 43 29 / 78%),
-        rgb(18 50 34 / 48%)
-    );
+    background: linear-gradient(110deg,rgb(15 43 29 / 78%),rgb(18 50 34 / 48%));
 }
 
 .camprent-login__headline {
     margin: 0;
-    font-family: Manrope, sans-serif;
-    font-size: clamp(1.75rem, 3.1vw, 2.625rem);
+    font-family: Manrope,sans-serif;
+    font-size: clamp(1.75rem,3.1vw,2.625rem);
     font-weight: 600;
     line-height: 1.12;
-    letter-spacing: -0.035em;
+    letter-spacing: -.035em;
 }
 
 .camprent-login__headline span {
@@ -1209,18 +930,18 @@ h1, h2, h3, .store-brand {
 .camprent-login__panel {
     align-self: center;
     min-width: 0;
-    padding: clamp(1.75rem, 4vw, 3.75rem);
+    padding: clamp(1.75rem,4vw,3.75rem);
     color: #21352b;
 }
 
 .camprent-login__panel h1 {
     margin: 0 0 1.75rem;
     color: #163b2d;
-    font-family: Manrope, sans-serif;
-    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    font-family: Manrope,sans-serif;
+    font-size: clamp(1.5rem,2.6vw,2.125rem);
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.025em;
+    letter-spacing: -.025em;
 }
 
 .camprent-login .camprent-login__form {
@@ -1235,11 +956,11 @@ h1, h2, h3, .store-brand {
 
 .camprent-login__field {
     display: grid;
-    gap: 0.375rem;
+    gap: .375rem;
 }
 
 .camprent-login__field label {
-    font-size: 0.9375rem;
+    font-size: .9375rem;
     font-weight: 600;
 }
 
@@ -1248,45 +969,43 @@ h1, h2, h3, .store-brand {
     width: 100%;
     min-height: 3rem;
     margin: 0;
-    padding: 0.75rem 0.875rem;
+    padding: .75rem .875rem;
     border: 1px solid #c3cec6;
-    border-radius: 0.625rem;
-    background: #fff;
+    border-radius: .625rem;
+    background: white;
     color: inherit;
     font: inherit;
 }
 
-.camprent-login__field input[aria-invalid="true"] {
+.camprent-login__field input[aria-invalid='true'] {
     border-color: #a32323;
 }
 
 .camprent-login .camprent-login__submit {
     width: 100%;
     min-height: 3rem;
-    margin: 0.25rem 0 0;
-    padding: 0.75rem 1rem;
+    margin: .25rem 0 0;
+    padding: .75rem 1rem;
     border: 0;
-    border-radius: 0.625rem;
-    background: linear-gradient(100deg, #276947, #164a37);
-    color: #fff;
+    border-radius: .625rem;
+    background: linear-gradient(100deg,#276947,#164a37);
+    color: white;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
 }
 
-.camprent-login .camprent-login__submit:hover {
-    background: #164a37;
-}
+.camprent-login .camprent-login__submit:hover { background: #164a37; }
 
-.camprent-login :is(input, button, a):focus-visible {
+.camprent-login :is(input,button,a):focus-visible {
     outline: 2px solid #276947;
     outline-offset: 3px;
 }
 
 .camprent-login__status {
     margin: 0 0 1rem;
-    padding: 0.75rem 1rem;
-    border-radius: 0.625rem;
+    padding: .75rem 1rem;
+    border-radius: .625rem;
     background: #eaf4ee;
     color: #164a37;
 }
@@ -1294,13 +1013,13 @@ h1, h2, h3, .store-brand {
 .camprent-login__error {
     margin: 0;
     color: #a32323;
-    font-size: 0.875rem;
+    font-size: .875rem;
 }
 
 .camprent-login__signup {
     margin: 1.25rem 0 0;
     color: #46564e;
-    font-size: 0.9375rem;
+    font-size: .9375rem;
     line-height: 1.5;
     text-align: center;
 }
@@ -1310,9 +1029,35 @@ h1, h2, h3, .store-brand {
     font-weight: 700;
 }
 
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .store-hero {
+        margin: 20px 20px 0;
+        padding: 35px;
+        grid-template-columns: 1fr;
+    }
+
+    .store-hero-visual { min-height: 330px; }
+
+    .store-benefits { margin: 25px 20px 55px; }
+
+    .store-section { padding: 0 20px; }
+
+    .store-category-grid,
+    .store-product-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .store-cta { margin: 50px 20px; }
+
+    .store-hero-photo { grid-template-columns: 1fr; }
+
+    .store-hero-photo-wrap { height: 330px; }
+}
+
 @media (max-width: 760px) {
     .camprent-login__card {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0,1fr);
         max-width: 32rem;
         min-height: 0;
     }
@@ -1324,4 +1069,110 @@ h1, h2, h3, .store-brand {
     }
 }
 
+@media (max-width: 700px) {
+    .payment-card {
+        margin: 15px;
+        padding: 17px;
+    }
 
+    .payment-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .payment-search-form { flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+    .store-nav-inner {
+        padding: 13px 18px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .store-nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .store-nav-links > a { font-size: 12px; }
+    .store-user { display: none; }
+
+    .store-hero {
+        margin: 15px 12px 0;
+        padding: 27px 21px;
+    }
+
+    .store-hero h1 {
+        font-size: 35px;
+        letter-spacing: -1.5px;
+    }
+
+    .store-hero-content > p { font-size: 14px; }
+
+    .store-hero-note {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .store-hero-visual { min-height: 280px; }
+    .store-mountain { font-size: 120px; }
+    .store-tent { font-size: 100px; }
+
+    .store-benefits {
+        margin: 20px 12px 45px;
+        padding: 20px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .store-section {
+        padding: 0 12px;
+        margin-bottom: 50px;
+    }
+
+    .store-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .store-category-grid,
+    .store-product-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .store-category-image {
+        min-height: 125px;
+        font-size: 55px;
+    }
+
+    .store-category-info { padding: 13px; }
+    .store-category-info h3 { font-size: 14px; }
+    .store-category-info p { font-size: 11px; }
+
+    .store-how-section { padding: 45px 16px; }
+    .store-how-grid { grid-template-columns: 1fr; }
+
+    .store-cta {
+        margin: 40px 12px;
+        padding: 28px 22px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .store-cta h2 { font-size: 23px; }
+
+    .store-footer-bottom { flex-direction: column; }
+
+    .store-product-image {
+        height: 165px;
+        padding: 8px;
+    }
+
+    .store-product-info { padding: 12px; }
+    .store-product-info h3 { font-size: 14px; }
+    .store-product-info p { font-size: 11px; }
+    .store-hero-photo-wrap { height: 250px; }
+}

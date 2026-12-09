@@ -48,6 +48,9 @@ Route::resource('admin/categories', CategoryController::class)
 Route::get('/kategori', [CategoryController::class, 'browse'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('categories.browse');
+Route::get('/kategori/{category}', [CategoryController::class, 'products'])
+    ->whereNumber('category')
+    ->name('categories.products');
 
 Route::resource('admin/perlengkapan', PerlengkapanController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])

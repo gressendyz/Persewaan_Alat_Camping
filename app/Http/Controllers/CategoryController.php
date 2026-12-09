@@ -139,4 +139,18 @@ class CategoryController extends Controller
 
         return view('categories.browse', compact('categories'));
     }
+    public function products(Category $category)
+    {
+        abort_unless($category->is_active, 404);
+
+        $perlengkapans = $category->perlengkapans()
+            ->where('is_active', true)
+            ->orderBy('nama')
+            ->paginate(12);
+
+        return view('categories.products', compact(
+            'category',
+            'perlengkapans'
+        ));
+    }
 }
