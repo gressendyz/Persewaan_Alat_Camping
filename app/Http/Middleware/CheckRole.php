@@ -8,9 +8,11 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CheckRole
 {
-    public function handle(Request $request, Closure $next, string $role): Response
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        abort_unless($request->user()?->role?->name === $role, 403);
+        $role = $request->user()?->role?->name;
+
+        abort_unless(in_array($role, $roles, true), 403);
 
         return $next($request);
     }
