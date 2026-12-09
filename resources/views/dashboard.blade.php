@@ -36,7 +36,7 @@
 
     .admin-stats {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 15px;
         margin-bottom: 38px;
     }
@@ -63,7 +63,7 @@
 
     .admin-menu {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 15px;
     }
 
@@ -73,6 +73,7 @@
         background: #fff;
         border: 1px solid #eaece6;
         border-radius: 12px;
+        color: #174d38;
         text-decoration: none;
         transition: 0.2s ease;
     }
@@ -80,7 +81,12 @@
     .admin-menu-card:hover {
         border-color: #a9c3b1;
         transform: translateY(-3px);
-        box-shadow: 0 7px 18px rgba(23,77,56,0.06);
+        box-shadow: 0 7px 18px rgb(23 77 56 / 6%);
+    }
+
+    .admin-menu-card:focus-visible {
+        outline: 2px solid #286b4d;
+        outline-offset: 3px;
     }
 
     .admin-menu-icon {
@@ -114,20 +120,13 @@
         font-weight: 700;
     }
 
-    /* DASHBOARD PENYEWA */
-
-    .tenant-dashboard {
-        max-width: 1180px;
-        margin: 0 auto;
-    }
-
     @media (max-width: 900px) {
         .admin-stats {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
         .admin-menu {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
@@ -141,7 +140,7 @@
         }
 
         .admin-stats {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
         }
 
@@ -161,27 +160,20 @@
 </style>
 
 @php
-    $role = auth()->user()->role?->name;
+    $user = auth()->user();
+    $role = $user?->role?->name;
 @endphp
 
 @if ($role === 'admin')
-
     <div class="admin-dashboard">
-
-        {{-- HEADER --}}
         <section class="admin-welcome">
-            <h1>Selamat Datang, {{ auth()->user()->name }}.</h1>
-            <p>
-                Kelola aktivitas penyewaan dan perlengkapan
-                camping CampRent melalui halaman ini.
-            </p>
+            <h1>Selamat Datang, {{ $user->name }}.</h1>
+            <p>Kelola aktivitas penyewaan dan perlengkapan camping CampRent melalui halaman ini.</p>
         </section>
 
-        {{-- STATISTIK --}}
         <h2 class="admin-heading">Ringkasan Data</h2>
 
-        <section class="admin-stats">
-
+        <section class="admin-stats" aria-label="Ringkasan data penyewaan">
             <div class="admin-stat">
                 <div class="admin-stat-label">Kategori</div>
                 <div class="admin-stat-value">{{ $totalKategori ?? 0 }}</div>
@@ -206,141 +198,117 @@
                 <div class="admin-stat-label">Serah Terima</div>
                 <div class="admin-stat-value">{{ $totalSerahTerima ?? 0 }}</div>
             </div>
-
         </section>
 
-        {{-- MENU --}}
         <h2 class="admin-heading">Menu Pengelolaan</h2>
 
-        <section class="admin-menu">
-
+        <section class="admin-menu" aria-label="Menu Admin">
             <a href="{{ route('categories.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">▦</div>
+                <div class="admin-menu-icon" aria-hidden="true">▦</div>
                 <h3>Kategori Alat</h3>
                 <p>Kelola kategori perlengkapan camping.</p>
                 <span class="admin-menu-link">Kelola Kategori →</span>
             </a>
 
             <a href="{{ route('perlengkapan.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">⛺</div>
+                <div class="admin-menu-icon" aria-hidden="true">⛺</div>
                 <h3>Data Perlengkapan</h3>
                 <p>Kelola data alat, harga sewa, dan stok.</p>
                 <span class="admin-menu-link">Kelola Perlengkapan →</span>
             </a>
 
             <a href="{{ route('admin.rentals.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">▤</div>
+                <div class="admin-menu-icon" aria-hidden="true">▤</div>
                 <h3>Pengajuan Sewa</h3>
                 <p>Pantau dan proses pengajuan penyewaan.</p>
                 <span class="admin-menu-link">Lihat Pengajuan →</span>
             </a>
 
             <a href="{{ route('admin.payments.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">◇</div>
+                <div class="admin-menu-icon" aria-hidden="true">◇</div>
                 <h3>Pembayaran</h3>
                 <p>Periksa dan verifikasi pembayaran pelanggan.</p>
                 <span class="admin-menu-link">Kelola Pembayaran →</span>
             </a>
 
             <a href="{{ route('handovers.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">↔</div>
+                <div class="admin-menu-icon" aria-hidden="true">↔</div>
                 <h3>Serah Terima</h3>
                 <p>Catat penyerahan alat kepada penyewa.</p>
                 <span class="admin-menu-link">Kelola Serah Terima →</span>
             </a>
 
             <a href="{{ route('payment-methods.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">₿</div>
+                <div class="admin-menu-icon" aria-hidden="true">₿</div>
                 <h3>Metode Pembayaran</h3>
                 <p>Atur metode pembayaran yang tersedia.</p>
                 <span class="admin-menu-link">Kelola Metode →</span>
             </a>
 
             <a href="{{ route('admin.rental-extensions.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">↗</div>
+                <div class="admin-menu-icon" aria-hidden="true">↗</div>
                 <h3>Perpanjangan Sewa</h3>
                 <p>Periksa dan proses pengajuan perpanjangan sewa.</p>
                 <span class="admin-menu-link">Kelola Perpanjangan →</span>
             </a>
 
             <a href="{{ route('admin.reports.top-equipment') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">▥</div>
+                <div class="admin-menu-icon" aria-hidden="true">▥</div>
                 <h3>Laporan Alat Terlaris</h3>
                 <p>Lihat laporan perlengkapan yang paling sering disewa.</p>
                 <span class="admin-menu-link">Lihat Laporan →</span>
             </a>
-
         </section>
-
     </div>
-
-@elseif ($role === 'penyewa')
-
-    {{-- DASHBOARD PENYEWA --}}
-    <div class="tenant-dashboard">
-
-        <section class="dashboard-header">
-            <h1 class="page-title">
-                Halo, {{ auth()->user()->name }}!
-            </h1>
-
-            <p class="page-description">
-                Selamat datang di CampRent. Temukan perlengkapan camping
-                dan ajukan penyewaan dengan mudah.
-            </p>
-        </section>
-
-        <h2>Dashboard Penyewa</h2>
-
-        <section class="features">
-
-            <a href="{{ route('categories.browse') }}"
-               class="card"
-               style="text-decoration: none; color: inherit; display: block;">
-                <h3>⛺ Kategori Alat</h3>
-                <p>
-                    Lihat berbagai kategori perlengkapan camping
-                    yang tersedia untuk disewa.
-                </p>
-                <strong>Lihat Kategori →</strong>
-            </a>
-
-            <a href="{{ route('rentals.create') }}"
-               class="card"
-               style="text-decoration: none; color: inherit; display: block;">
-                <h3>📋 Layanan CampRent</h3>
-                <p>
-                    Nikmati kemudahan menyewa perlengkapan
-                    untuk kegiatan camping dan outdoor.
-                </p>
-                <strong>Mulai Sewa →</strong>
-            </a>
-
-        </section>
-
-    </div>
-
 @elseif ($role === 'petugas')
+    <div class="admin-dashboard">
+        <section class="admin-welcome">
+            <h1>Selamat Datang, {{ $user->name }}.</h1>
+            <p>Pantau alat yang masih disewa dan catat kondisi alat yang dikembalikan.</p>
+        </section>
 
-    {{-- DASHBOARD PETUGAS --}}
-    <section class="dashboard-header">
-        <h1 class="page-title">Dashboard Petugas</h1>
-    </section>
+        <h2 class="admin-heading">Ringkasan Pengembalian</h2>
 
-    <section class="features">
-        <a href="{{ route('handovers.index') }}" class="card">
-            <h3>Serah Terima Alat</h3>
-            <p>Catat penyerahan alat kepada penyewa.</p>
-        </a>
-    </section>
+        <section class="admin-stats" aria-label="Ringkasan pengembalian alat">
+            <div class="admin-stat">
+                <div class="admin-stat-label">Belum Kembali</div>
+                <div class="admin-stat-value">{{ number_format($totalBelumKembali, 0, ',', '.') }} unit</div>
+            </div>
 
-@else
+            <div class="admin-stat">
+                <div class="admin-stat-label">Kembali Baik</div>
+                <div class="admin-stat-value">{{ number_format($totalKembaliBaik, 0, ',', '.') }} unit</div>
+            </div>
 
-    <div class="card">
-        <h2>Akses Dashboard Belum Tersedia</h2>
-        <p>Role akun kamu belum dikenali. Silakan hubungi administrator.</p>
+            <div class="admin-stat">
+                <div class="admin-stat-label">Kembali Rusak</div>
+                <div class="admin-stat-value">{{ number_format($totalKembaliRusak, 0, ',', '.') }} unit</div>
+            </div>
+
+            <div class="admin-stat">
+                <div class="admin-stat-label">Hilang</div>
+                <div class="admin-stat-value">{{ number_format($totalHilang, 0, ',', '.') }} unit</div>
+            </div>
+        </section>
+
+        <h2 class="admin-heading">Menu Pengelolaan</h2>
+
+        <section class="admin-menu" aria-label="Menu Petugas">
+            <a href="{{ route('rental-returns.index') }}" class="admin-menu-card">
+                <div class="admin-menu-icon" aria-hidden="true">↩</div>
+                <h3>Pengembalian Alat</h3>
+                <p>Periksa kelengkapan dan kondisi alat yang dikembalikan.</p>
+                <span class="admin-menu-link">Lihat Pengembalian →</span>
+            </a>
+        </section>
     </div>
-
+@else
+    <div class="admin-dashboard">
+        <div class="admin-stat">
+            <h2 class="admin-heading">Akses Dashboard Belum Tersedia</h2>
+            <p>Hubungi administrator jika akunmu memerlukan akses dashboard.</p>
+        </div>
+    </div>
 @endif
 
 @endsection

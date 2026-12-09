@@ -84,13 +84,17 @@
                         </form>
 
                     {{-- PETUGAS --}}
-                    @else
+                    @elseif (auth()->user()->role?->name === 'petugas')
 
                         <a href="{{ route('dashboard') }}">Dashboard</a>
 
+                        <span class="store-user">
+                            {{ auth()->user()->name }}
+                        </span>
+
                         <form method="POST"
-                              action="{{ route('logout') }}"
-                              class="store-logout-form">
+                            action="{{ route('logout') }}"
+                            class="store-logout-form">
                             @csrf
                             <button type="submit" class="store-logout-button">
                                 Keluar

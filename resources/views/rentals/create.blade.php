@@ -563,23 +563,58 @@
                             $sisa = $sisaPerAlat[$alat->id];
                             $namaAlat = strtolower($alat->nama);
 
-                            if (
-                                str_contains($namaAlat, 'carrier') ||
-                                str_contains($namaAlat, 'daypack')
-                            ) {
-                                $gambarAlat = 'images/carrier.webp';
+                            /*
+                             * GAMBAR PRODUK
+                             * Gambar dipilih berdasarkan nama barang,
+                             * bukan berdasarkan kategori.
+                             */
 
-                            } elseif (str_contains($namaAlat, 'sepatu')) {
-                                $gambarAlat = 'images/sepatu-hiking.webp';
+                            if (str_contains($namaAlat, 'headlamp')) {
+                                $gambarAlat = 'images/headlamp.webp';
+                                $fallbackGambar = 'images/penerangan.webp';
+
+                            } elseif (
+                                str_contains($namaAlat, 'lampu tenda') ||
+                                str_contains($namaAlat, 'lampu led')
+                            ) {
+                                $gambarAlat = 'images/lampu-tenda.webp';
+                                $fallbackGambar = 'images/penerangan.webp';
+
+                            } elseif (str_contains($namaAlat, 'kompor')) {
+                                $gambarAlat = 'images/kompor-portable.webp';
+                                $fallbackGambar = 'images/alat-masak.webp';
+
+                            } elseif (str_contains($namaAlat, 'nesting')) {
+                                $gambarAlat = 'images/nesting.webp';
+                                $fallbackGambar = 'images/alat-masak.webp';
+
+                            } elseif (str_contains($namaAlat, 'matras')) {
+                                $gambarAlat = 'images/matras.webp';
+                                $fallbackGambar = 'images/sleeping-bag.webp';
 
                             } elseif (str_contains($namaAlat, 'sleeping bag')) {
                                 $gambarAlat = 'images/sleeping-bag.webp';
+                                $fallbackGambar = 'images/sleeping-bag.webp';
+
+                            } elseif (str_contains($namaAlat, 'daypack')) {
+                                $gambarAlat = 'images/daypack.webp';
+                                $fallbackGambar = 'images/carrier.webp';
+
+                            } elseif (str_contains($namaAlat, 'carrier')) {
+                                $gambarAlat = 'images/carrier.webp';
+                                $fallbackGambar = 'images/carrier.webp';
+
+                            } elseif (str_contains($namaAlat, 'sepatu')) {
+                                $gambarAlat = 'images/sepatu-hiking.webp';
+                                $fallbackGambar = 'images/sepatu-hiking.webp';
 
                             } elseif (str_contains($namaAlat, 'tenda')) {
                                 $gambarAlat = 'images/tenda-camping.webp';
+                                $fallbackGambar = 'images/tenda-camping.webp';
 
                             } else {
                                 $gambarAlat = 'images/camping-hero.webp';
+                                $fallbackGambar = 'images/camping-hero.webp';
                             }
                         @endphp
 
@@ -592,6 +627,7 @@
                                     src="{{ asset($gambarAlat) }}"
                                     alt="{{ $alat->nama }}"
                                     loading="lazy"
+                                    onerror="this.onerror=null;this.src='{{ asset($fallbackGambar) }}';"
                                 >
 
                             </div>
