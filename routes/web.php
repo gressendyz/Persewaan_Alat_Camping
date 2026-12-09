@@ -9,6 +9,7 @@ use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\RentalController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\Admin\RentalReviewController;
+use App\Http\Controllers\RentalReturnController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -74,3 +75,8 @@ Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
 ])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rentals.decision');
+
+Route::resource('admin/rental-returns', RentalReturnController::class)
+    ->only(['index', 'create', 'store', 'show'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->names('rental-returns');
