@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Rental extends Model
 {
@@ -18,6 +18,7 @@ class Rental extends Model
         'tanggal_mulai' => 'date',
         'tanggal_kembali_rencana' => 'date',
         'total_biaya' => 'decimal:2',
+        'expires_at' => 'datetime',
     ];
 
     public function user(): BelongsTo
@@ -28,5 +29,10 @@ class Rental extends Model
     public function details(): HasMany
     {
         return $this->hasMany(RentalDetail::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
     }
 }
