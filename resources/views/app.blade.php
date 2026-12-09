@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -7,64 +6,134 @@
 
     <title>@yield('title', 'Beranda') | CampRent</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
 
-    {{-- Navbar --}}
-    <header class="navbar">
-        <div class="container navbar-inner">
+    <header class="store-navbar">
+        <div class="store-nav-inner">
 
-            <a href="{{ url('/') }}" class="brand">
-                ⛺ CampRent
+            {{-- LOGO --}}
+            <a href="{{ auth()->check() && auth()->user()->role?->name === 'admin' ? route('dashboard') : url('/') }}"
+               class="store-brand">
+                <span class="store-brand-icon">🏕️</span>
+                <span>Camp<span>Rent.</span></span>
             </a>
 
-            <nav class="nav-links">
+            <nav class="store-nav-links">
 
-                {{-- Menu Guest --}}
+                {{-- NAVBAR GUEST --}}
                 @guest
                     <a href="{{ url('/') }}">Beranda</a>
+
                     <a href="{{ route('login') }}">Masuk</a>
-                    <a href="{{ route('register') }}" class="btn btn-small">
-                        Daftar
+
+                    <a href="{{ route('register') }}" class="store-nav-button">
+                        Daftar Sekarang
                     </a>
                 @endguest
 
-                {{-- Menu User yang sudah Login --}}
+                {{-- NAVBAR USER LOGIN --}}
                 @auth
-                    <a href="{{ route('dashboard') }}">Dashboard</a>
 
-                    <span class="user-name">
-                        {{ auth()->user()->name }}
-                    </span>
+                    {{-- ADMIN --}}
+                    @if (auth()->user()->role?->name === 'admin')
 
-                    <form method="POST"
-                          action="{{ route('logout') }}"
-                          class="inline-form">
-                        @csrf
+                        <a href="{{ route('dashboard') }}">Dashboard</a>
 
-                        <button type="submit" class="btn btn-small btn-outline">
-                            Keluar
-                        </button>
-                    </form>
+                        <form method="POST"
+                            action="{{ route('logout') }}"
+                            class="store-logout-form">
+                            @csrf
+                            <button type="submit" class="store-logout-button">
+                                Keluar
+                            </button>
+                        </form>
+
+                    {{-- PENYEWA --}}
+                    @elseif (auth()->user()->role?->name === 'penyewa')
+
+                        <a href="{{ url('/') }}">Beranda</a>
+
+                        <a href="{{ route('categories.browse') }}">
+                            Jelajahi Alat
+                        </a>
+
+                        <a href="{{ route('rentals.index') }}">
+                            Riwayat Pengajuan
+                        </a>
+                        <a href="{{ route('rental-extensions.index') }}">
+                            Perpanjangan Sewa
+                        </a>
+
+                        <span class="store-user">
+                            {{ auth()->user()->name }}
+                        </span>
+
+                        <form method="POST"
+                              action="{{ route('logout') }}"
+                              class="store-logout-form">
+                            @csrf
+                            <button type="submit" class="store-logout-button">
+                                Keluar
+                            </button>
+                        </form>
+
+                    {{-- PETUGAS --}}
+                    @else
+
+                        <a href="{{ route('dashboard') }}">Dashboard</a>
+
+                        <form method="POST"
+                              action="{{ route('logout') }}"
+                              class="store-logout-form">
+                            @csrf
+                            <button type="submit" class="store-logout-button">
+                                Keluar
+                            </button>
+                        </form>
+
+                    @endif
+
                 @endauth
 
             </nav>
         </div>
     </header>
 
-    {{-- Konten Halaman --}}
-    <main class="container main">
+    {{-- KONTEN HALAMAN --}}
+    <main class="store-main">
         @yield('content')
     </main>
 
-    {{-- Footer --}}
-    <footer class="footer">
-        <div class="container">
-            <p>
-                &copy; {{ date('Y') }} CampRent.
-                Persewaan Perlengkapan Camping.
-            </p>
+    {{-- FOOTER --}}
+    <footer class="store-footer">
+        <div class="store-footer-inner">
+
+            <div>
+                <a href="{{ url('/') }}" class="store-footer-brand">
+                    🏕️ CampRent.
+                </a>
+
+                <p>
+                    Teman perjalanan untuk setiap petualanganmu.
+                    Sewa perlengkapan camping dengan lebih mudah.
+                </p>
+            </div>
+
+            <div class="store-footer-bottom">
+                <span>
+                    &copy; {{ date('Y') }} CampRent.
+                    All rights reserved.
+                </span>
+
+                <span>Explore More. Worry Less.</span>
+            </div>
+
         </div>
     </footer>
 
