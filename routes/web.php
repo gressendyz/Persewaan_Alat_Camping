@@ -87,7 +87,8 @@ Route::get('/admin/pengajuan-sewa', [RentalReviewController::class, 'index'])
     ->name('admin.rentals.index');
 Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
     RentalReviewController::class,
-    'updateDecision',])
+    'updateDecision',
+])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rentals.decision');
 
@@ -110,12 +111,13 @@ Route::get('/admin/perpanjangan-sewa', [RentalExtensionReviewController::class, 
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rental-extensions.index');
 
-Route::patch('/admin/perpanjangan-sewa/{extension}/keputusan', [
-    RentalExtensionReviewController::class,
-    'updateDecision',
-])
-    ->middleware(['auth', CheckRole::class . ':admin'])
-    ->name('admin.rental-extensions.decision');
+    Route::patch('/admin/perpanjangan-sewa/{extension}/keputusan', [
+        RentalExtensionReviewController::class,
+        'updateDecision',
+    ])
+        ->middleware(['auth', CheckRole::class . ':admin'])
+        ->name('admin.rental-extensions.decision');
+
 // Route pembayaran untuk Admin
 Route::middleware(['auth', CheckRole::class . ':admin'])->group(function () {
     Route::get('/admin/payments', [PaymentController::class, 'index'])
