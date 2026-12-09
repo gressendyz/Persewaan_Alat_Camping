@@ -26,6 +26,7 @@
         color: #174d38;
         font-size: 32px;
         margin: 18px 0 8px;
+        font-weight: 800;
     }
 
     .products-header p {
@@ -35,8 +36,8 @@
 
     .products-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
     }
 
     .product-card {
@@ -44,28 +45,43 @@
         border-radius: 12px;
         background: white;
         overflow: hidden;
+        transition: .25s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(23, 77, 56, .09);
     }
 
     .product-photo {
-        height: 220px;
-        padding: 12px;
-        background: #f4f3ef;
+        height: 245px;
+        padding: 14px;
+        background: #f7f7f3;
+        overflow: hidden;
     }
 
     .product-photo img {
         width: 100%;
         height: 100%;
+        display: block;
         object-fit: contain;
+        object-position: center;
+        transition: transform .3s ease;
+    }
+
+    .product-card:hover .product-photo img {
+        transform: scale(1.04);
     }
 
     .product-content {
-        padding: 17px;
+        padding: 18px;
     }
 
     .product-content h3 {
         color: #174d38;
         font-size: 16px;
         margin: 0 0 8px;
+        font-weight: 750;
     }
 
     .product-description {
@@ -76,9 +92,9 @@
     }
 
     .product-price {
-        margin: 13px 0 5px;
+        margin: 15px 0 5px;
         color: #174d38;
-        font-size: 17px;
+        font-size: 19px;
         font-weight: 800;
     }
 
@@ -95,8 +111,8 @@
 
     .product-action {
         display: block;
-        padding: 10px;
-        border-radius: 6px;
+        padding: 12px;
+        border-radius: 7px;
         background: #174d38;
         color: white;
         text-align: center;
@@ -124,13 +140,23 @@
         }
     }
 
-    @media(max-width: 480px) {
+    @media(max-width: 520px) {
+        .products-container {
+            padding: 30px 13px 45px;
+        }
+
+        .products-header h1 {
+            font-size: 25px;
+        }
+
         .products-grid {
-            gap: 10px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
         }
 
         .product-photo {
             height: 155px;
+            padding: 8px;
         }
 
         .product-content {
@@ -138,7 +164,11 @@
         }
 
         .product-content h3 {
-            font-size: 14px;
+            font-size: 13px;
+        }
+
+        .product-price {
+            font-size: 16px;
         }
     }
 </style>
@@ -172,38 +202,47 @@
 
             @foreach ($perlengkapans as $item)
 
+                @php
+                    $name = strtolower($item->nama);
+
+                    if (str_contains($name, 'headlamp')) {
+                        $image = 'images/headlamp.webp';
+                    } elseif (
+                        str_contains($name, 'lampu tenda') ||
+                        str_contains($name, 'lampu led')
+                    ) {
+                        $image = 'images/lampu-tenda.webp';
+                    } elseif (str_contains($name, 'kompor')) {
+                        $image = 'images/kompor-portable.webp';
+                    } elseif (str_contains($name, 'nesting')) {
+                        $image = 'images/nesting.webp';
+                    } elseif (str_contains($name, 'matras')) {
+                        $image = 'images/matras.webp';
+                    } elseif (str_contains($name, 'sleeping bag')) {
+                        $image = 'images/sleeping-bag.webp';
+                    } elseif (str_contains($name, 'daypack')) {
+                        $image = 'images/daypack.webp';
+                    } elseif (str_contains($name, 'carrier')) {
+                        $image = 'images/carrier.webp';
+                    } elseif (str_contains($name, 'sepatu')) {
+                        $image = 'images/sepatu-hiking.webp';
+                    } elseif (str_contains($name, 'tenda')) {
+                        $image = 'images/tenda-camping.webp';
+                    } else {
+                        $image = 'images/camping-hero.webp';
+                    }
+                @endphp
+
                 <article class="product-card">
 
-            @php
-                $name = strtolower($category->name);
-
-                if (str_contains($name, 'tenda')) {
-                    $image = 'images/tenda-camping.webp';
-                } elseif (
-                    str_contains($name, 'carrier') ||
-                    str_contains($name, 'tas')
-                ) {
-                    $image = 'images/carrier.webp';
-                } elseif (
-                    str_contains($name, 'sepatu') ||
-                    str_contains($name, 'hiking')
-                ) {
-                    $image = 'images/sepatu-hiking.webp';
-                } elseif (
-                    str_contains($name, 'tidur') ||
-                    str_contains($name, 'sleeping')
-                ) {
-                    $image = 'images/sleeping-bag.webp';
-                } else {
-                    $image = 'images/camping-hero.webp';
-                }
-            @endphp
-
-            <div class="product-photo">
-                <img src="{{ asset($image) }}"
-                    alt="{{ $item->nama }}"
-                    loading="lazy">
-            </div>
+                    <div class="product-photo">
+                        <img
+                            src="{{ asset($image) }}"
+                            alt="{{ $item->nama }}"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='{{ asset('images/camping-hero.webp') }}';"
+                        >
+                    </div>
 
                     <div class="product-content">
 
