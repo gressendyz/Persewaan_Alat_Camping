@@ -10,6 +10,8 @@ use App\Http\Controllers\RentalController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\Admin\RentalReviewController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\RentalExtensionController;
+use App\Http\Controllers\Admin\RentalExtensionReviewController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -79,3 +81,22 @@ Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
 Route::get('/admin/laporan/alat-terlaris', [ReportController::class, 'topEquipment'])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.reports.top-equipment');
+Route::get('/perpanjangan-sewa', [RentalExtensionController::class, 'index'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rental-extensions.index');
+Route::get('/perpanjangan-sewa/buat', [RentalExtensionController::class, 'create'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rental-extensions.create');
+Route::post('/perpanjangan-sewa', [RentalExtensionController::class, 'store'])
+    ->middleware(['auth', CheckRole::class . ':penyewa'])
+    ->name('rental-extensions.store');
+
+Route::get('/admin/perpanjangan-sewa', [RentalExtensionReviewController::class, 'index'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('admin.rental-extensions.index');
+Route::patch('/admin/perpanjangan-sewa/{extension}/keputusan', [
+    RentalExtensionReviewController::class,
+    'updateDecision',
+])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('admin.rental-extensions.decision');
