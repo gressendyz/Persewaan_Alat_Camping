@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('perlengkapans', function (Blueprint $table) {
             $table->id();
-            // FK ke kategori_alats; restrict supaya kategori yang masih dipakai tidak bisa dihapus
+            // FK ke categories; restrict supaya kategori yang masih dipakai tidak bisa dihapus
             $table->foreignId('kategori_id')
                 ->constrained('categories')
                 ->restrictOnDelete();
