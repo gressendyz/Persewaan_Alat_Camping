@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\RentalReviewController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\RentalExtensionController;
 use App\Http\Controllers\Admin\RentalExtensionReviewController;
+use App\Http\Controllers\RentalReturnController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -87,7 +88,8 @@ Route::get('/admin/pengajuan-sewa', [RentalReviewController::class, 'index'])
     ->name('admin.rentals.index');
 Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
     RentalReviewController::class,
-    'updateDecision',])
+    'updateDecision',
+])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rentals.decision');
 
@@ -114,6 +116,11 @@ Route::patch('/admin/perpanjangan-sewa/{extension}/keputusan', [
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rentals.decision');
 
+Route::resource('admin/rental-returns', RentalReturnController::class)
+    ->only(['index', 'create', 'store', 'show'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->names('rental-returns');
+
 // Route pembayaran untuk Admin
 Route::middleware(['auth', CheckRole::class . ':admin'])->group(function () {
     Route::get('/admin/payments', [PaymentController::class, 'index'])
@@ -132,4 +139,3 @@ Route::middleware(['auth', CheckRole::class . ':admin'])->group(function () {
         'reject',
     ])->name('admin.payments.reject');
 });
-    ->name('admin.rental-extensions.decision');
