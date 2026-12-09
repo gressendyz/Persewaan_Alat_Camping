@@ -9,6 +9,7 @@ use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\RentalController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\Admin\RentalReviewController;
+use App\Http\Controllers\Admin\ReportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -74,3 +75,7 @@ Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
 ])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rentals.decision');
+
+Route::get('/admin/laporan/alat-terlaris', [ReportController::class, 'topEquipment'])
+    ->middleware(['auth', CheckRole::class . ':admin'])
+    ->name('admin.reports.top-equipment');
