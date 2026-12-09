@@ -99,9 +99,11 @@ Route::get('/admin/laporan/alat-terlaris', [ReportController::class, 'topEquipme
 Route::get('/perpanjangan-sewa', [RentalExtensionController::class, 'index'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('rental-extensions.index');
+
 Route::get('/perpanjangan-sewa/buat', [RentalExtensionController::class, 'create'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('rental-extensions.create');
+
 Route::post('/perpanjangan-sewa', [RentalExtensionController::class, 'store'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('rental-extensions.store');
@@ -109,12 +111,13 @@ Route::post('/perpanjangan-sewa', [RentalExtensionController::class, 'store'])
 Route::get('/admin/perpanjangan-sewa', [RentalExtensionReviewController::class, 'index'])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rental-extensions.index');
-Route::patch('/admin/perpanjangan-sewa/{extension}/keputusan', [
-    RentalExtensionReviewController::class,
-    'updateDecision',
-])
-    ->middleware(['auth', CheckRole::class . ':admin'])
-    ->name('admin.rentals.decision');
+
+    Route::patch('/admin/perpanjangan-sewa/{extension}/keputusan', [
+        RentalExtensionReviewController::class,
+        'updateDecision',
+    ])
+        ->middleware(['auth', CheckRole::class . ':admin'])
+        ->name('admin.rental-extensions.decision');
 
 Route::resource('admin/rental-returns', RentalReturnController::class)
     ->only(['index', 'create', 'store', 'show'])
