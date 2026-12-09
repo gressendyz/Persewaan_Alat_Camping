@@ -1,9 +1,10 @@
 <?php
 
-use App\Http\Controllers\Admin\DashboardController;
+
 use App\Http\Controllers\Admin\RentalExtensionReviewController;
 use App\Http\Controllers\Admin\RentalReviewController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HandoverController;
@@ -40,7 +41,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware('auth')
+    ->middleware(['auth', CheckRole::class . ':admin,petugas'])
     ->name('dashboard');
 
 Route::post('/logout', [AuthController::class, 'logout'])
