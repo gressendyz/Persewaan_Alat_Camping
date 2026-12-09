@@ -13,7 +13,19 @@ class RentalAvailability
         $reservasi = Rental::query()
             ->join('rental_details', 'rental_details.rental_id', '=', 'rentals.id')
             ->where('rental_details.perlengkapan_id', $alat->id)
-            ->where('rentals.status', 'disetujui')
+            ->where(function ($query) {
+                $query->where('rentals.status', 'disetujui')
+
+                     // Pesanan yang bukti pembayarannya sedang diperiksa Admin
+                    ->orWhere('rentals.status', 'menunggu_verifikasi')
+
+                    // Pesanan yang masih berada dalam batas waktu pembayaran
+                    ->orWhere(function ($query) {
+                        $query->where('rentals.status', 'menunggu_pembayaran')
+                            ->whereNotNull('rentals.expires_at')
+                            ->where('rentals.expires_at', '>', now());
+                    });
+            })
             ->where('rentals.tanggal_mulai', '<=', $kembali)
             ->where('rentals.tanggal_kembali_rencana', '>=', $mulai)
             ->get([

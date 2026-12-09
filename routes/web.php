@@ -8,6 +8,7 @@ use App\Http\Controllers\PerlengkapanController;
 use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\RentalController;
 use App\Http\Controllers\PaymentMethodController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\Admin\RentalReviewController;
 
 Route::get('/', function () {
@@ -61,6 +62,18 @@ Route::get('/pengajuan-sewa/buat', [RentalController::class, 'create'])
 Route::post('/pengajuan-sewa', [RentalController::class, 'store'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('rentals.store');
+// Route pembayaran untuk Penyewa
+Route::middleware(['auth', CheckRole::class . ':penyewa'])->group(function () {
+    Route::get('/pembayaran/{rental}/buat', [
+        PaymentController::class,
+        'createForTenant',
+    ])->name('payments.customer.create');
+
+    Route::post('/pembayaran/{rental}', [
+        PaymentController::class,
+        'storeForTenant',
+    ])->name('payments.customer.store');
+});
 Route::get('/pengajuan-sewa', [RentalController::class, 'index'])
     ->middleware(['auth', CheckRole::class . ':penyewa'])
     ->name('rentals.index');
@@ -74,3 +87,22 @@ Route::patch('/admin/pengajuan-sewa/{rental}/keputusan', [
 ])
     ->middleware(['auth', CheckRole::class . ':admin'])
     ->name('admin.rentals.decision');
+
+// Route pembayaran untuk Admin
+Route::middleware(['auth', CheckRole::class . ':admin'])->group(function () {
+    Route::get('/admin/payments', [PaymentController::class, 'index'])
+        ->name('admin.payments.index');
+
+    Route::get('/admin/payments/{payment}', [PaymentController::class, 'show'])
+        ->name('admin.payments.show');
+
+    Route::patch('/admin/payments/{payment}/verifikasi', [
+        PaymentController::class,
+        'verify',
+    ])->name('admin.payments.verify');
+
+    Route::patch('/admin/payments/{payment}/tolak', [
+        PaymentController::class,
+        'reject',
+    ])->name('admin.payments.reject');
+});

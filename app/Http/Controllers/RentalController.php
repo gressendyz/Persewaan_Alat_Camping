@@ -95,11 +95,13 @@ class RentalController extends Controller
 
         $tanggalMulai = $validated['tanggal_mulai'];
         $tanggalKembali = $validated['tanggal_kembali_rencana'];
+
         $mulai = CarbonImmutable::parse($tanggalMulai);
         $kembali = CarbonImmutable::parse($tanggalKembali);
+
         $durasi = max(1, (int) $mulai->diffInDays($kembali));
 
-        DB::transaction(function () use (
+        $rental = DB::transaction(function () use (
             $request,
             $availability,
             $pilihan,
@@ -107,9 +109,12 @@ class RentalController extends Controller
             $tanggalKembali,
             $durasi
         ) {
+            // Mengunci data perlengkapan agar tidak dipesan bersamaan melebihi stok
             $perlengkapans = Perlengkapan::query()
                 ->where('is_active', true)
                 ->whereKey(array_keys($pilihan))
+                ->orderBy('id')
+                ->lockForUpdate()
                 ->get()
                 ->keyBy('id');
 
@@ -126,7 +131,12 @@ class RentalController extends Controller
                     ]);
                 }
 
-                $sisa = $availability->available($alat, $tanggalMulai, $tanggalKembali);
+                // Memeriksa ulang stok setelah data perlengkapan dikunci
+                $sisa = $availability->available(
+                    $alat,
+                    $tanggalMulai,
+                    $tanggalKembali
+                );
 
                 if ($jumlah > $sisa) {
                     throw ValidationException::withMessages([
@@ -134,7 +144,7 @@ class RentalController extends Controller
                     ]);
                 }
 
-                // Tarif model berbentuk desimal dua digit, misalnya "50000.00".
+                // Tarif model berbentuk desimal dua digit
                 $tarifSen = (int) str_replace('.', '', $alat->tarif_harian);
                 $totalSen += $tarifSen * $jumlah * $durasi;
 
@@ -154,16 +164,27 @@ class RentalController extends Controller
             $rental = new Rental([
                 'tanggal_mulai' => $tanggalMulai,
                 'tanggal_kembali_rencana' => $tanggalKembali,
-                'total_biaya' => sprintf('%d.%02d', intdiv($totalSen, 100), $totalSen % 100),
+                'total_biaya' => sprintf(
+                    '%d.%02d',
+                    intdiv($totalSen, 100),
+                    $totalSen % 100
+                ),
             ]);
 
             $rental->user()->associate($request->user());
+
+            // Menentukan status awal dan batas waktu pembayaran
+            $rental->status = 'menunggu_pembayaran';
+            $rental->expires_at = now()->addMinutes(5);
+
             $rental->save();
             $rental->details()->createMany($details);
+
+            return $rental;
         });
 
         return redirect()
-            ->route('rentals.index')
-            ->with('status', 'Pengajuan sewa berhasil dikirim dan menunggu persetujuan.');
+            ->route('payments.customer.create', $rental)
+            ->with('status', 'Pesanan berhasil dibuat. Silakan lanjutkan pembayaran.');
     }
 }

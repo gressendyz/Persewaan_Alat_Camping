@@ -4,6 +4,7 @@ namespace App\Models;
 
 // Menggunakan class Model dari Laravel Eloquent
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 // Model untuk menghubungkan aplikasi dengan tabel payment_methods
 class PaymentMethod extends Model
@@ -13,13 +14,19 @@ class PaymentMethod extends Model
 
     // Menentukan kolom yang boleh diisi menggunakan mass assignment
     protected $fillable = [
-        'name',         // Nama metode pembayaran
-        'description',  // Deskripsi metode pembayaran
-        'is_active',    // Status aktif atau tidak aktif
+        'name',
+        'description',
+        'is_active',
     ];
 
     // Mengubah tipe data kolom ketika data diambil dari database
     protected $casts = [
-        'is_active' => 'boolean', // Status dibaca sebagai true atau false
+        'is_active' => 'boolean',
     ];
+
+    // Relasi bahwa satu metode pembayaran dapat digunakan pada banyak transaksi pembayaran
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
 }
