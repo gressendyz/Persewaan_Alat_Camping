@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             RoleAndDemoUserSeeder::class,
             CategorySeeder::class,
             PerlengkapanSeeder::class,
+            PaymentMethodSeeder::class,
         ]);
     }
 }
