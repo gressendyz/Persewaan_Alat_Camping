@@ -257,10 +257,6 @@
                             <small>/ hari</small>
                         </div>
 
-                        <div class="product-stock">
-                            Stok tersedia: {{ $item->stok_tersedia }}
-                        </div>
-
                         @auth
                             @if (auth()->user()->role?->name === 'penyewa')
                             <a href="{{ route('rentals.create', ['kategori_ids' => [$category->id]]) }}"
