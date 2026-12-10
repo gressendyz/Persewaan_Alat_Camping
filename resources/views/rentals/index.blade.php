@@ -1,95 +1,317 @@
 @extends('app')
 
-@section('title', 'Peninjauan Pengajuan Sewa')
+@section('title', 'Pengajuan Saya')
 
 @section('content')
-    <div class="dashboard-header">
-        <h1 class="page-title">Peninjauan Pengajuan Sewa</h1>
-        <p class="page-description">Setujui atau tolak pengajuan sewa yang dikirim penyewa.</p>
-    </div>
 
-    @if (session('status'))
-        <p role="status"
-            style="background: #dcfce7; color: #166534; padding: 12px 16px; border-radius: 8px; margin: 0 0 16px 0;">
-            {{ session('status') }}
-        </p>
-    @endif
+<style>
+    .my-rentals {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 25px 65px;
+        color: #344b3c;
+    }
 
-    @error('keputusan')
-        <p role="alert"
-            style="background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin: 0 0 16px 0;">
-            {{ $message }}
-        </p>
-    @enderror
+    .my-rentals h1 {
+        margin: 8px 0;
+        color: #174d38;
+        font-size: 32px;
+    }
 
-    <div class="card">
-        <h2 style="margin: 0 0 20px 0; color: #1f4d36;">Pengajuan Menunggu Peninjauan</h2>
+    .rentals-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
 
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left;">
-                <thead>
-                    <tr style="background: #f6f3ea;">
-                        <th scope="col" style="padding: 14px; white-space: nowrap;">No.</th>
-                        <th scope="col" style="padding: 14px;">Penyewa</th>
-                        <th scope="col" style="padding: 14px; white-space: nowrap;">Periode Sewa</th>
-                        <th scope="col" style="padding: 14px;">Alat yang Disewa</th>
-                        <th scope="col" style="padding: 14px; text-align: right; white-space: nowrap;">Total Biaya</th>
-                        <th scope="col" style="padding: 14px; text-align: right;">Keputusan</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($rentals as $rental)
-                        <tr style="border-bottom: 1px solid #e5e7eb; vertical-align: top;">
-                            <td style="padding: 14px; font-weight: 600; white-space: nowrap;">#{{ $rental->id }}</td>
-                            <td style="padding: 14px;">
-                                <strong style="color: #1f4d36;">{{ $rental->user->name ?? '-' }}</strong><br>
-                                <small style="color: #6b7280;">{{ $rental->user->email }}</small>
-                            </td>
-                            <td style="padding: 14px; white-space: nowrap;">
-                                {{ $rental->tanggal_mulai->format('d/m/Y') }}
-                                –
-                                {{ $rental->tanggal_kembali_rencana->format('d/m/Y') }}
-                            </td>
-                            <td style="padding: 14px;">
-                                <ul style="margin: 0; padding-left: 18px;">
-                                    @foreach ($rental->details as $detail)
-                                        <li>{{ $detail->perlengkapan->nama }} × {{ $detail->jumlah }}</li>
-                                    @endforeach
-                                </ul>
-                            </td>
-                            <td style="padding: 14px; text-align: right; white-space: nowrap; font-weight: 600;">
-                                Rp {{ number_format($rental->total_biaya, 0, ',', '.') }}
-                            </td>
-                            <td style="padding: 14px; text-align: right; white-space: nowrap;">
-                                <form method="POST" action="{{ route('admin.rentals.decision', $rental) }}"
-                                    class="inline-form"
-                                    style="display: inline; margin: 0; padding: 0; background: none; box-shadow: none; max-width: none;">
-                                    @csrf
-                                    @method('PATCH')
+    .rentals-header p {
+        margin: 5px 0;
+        color: #89928b;
+        font-size: 13px;
+    }
 
-                                    <button type="submit" name="keputusan" value="disetujui"
-                                        style="margin: 0; background: #2f6f4f; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;">
-                                        Setujui
-                                    </button>
-                                    <button type="submit" name="keputusan" value="ditolak"
-                                        onclick="return confirm('Tolak pengajuan ini?')"
-                                        style="margin: 0 0 0 6px; background: #fff; color: #b91c1c; border: 1px solid #b91c1c; border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;">
-                                        Tolak
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="6" style="padding: 32px; text-align: center; color: #6b7280;">
-                                Tidak ada pengajuan yang menunggu peninjauan.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+    .rentals-card {
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #e5ece5;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(23, 77, 56, .05);
+    }
+
+    .rentals-btn {
+        display: inline-block;
+        padding: 12px 19px;
+        border-radius: 8px;
+        background: #174d38;
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .rentals-btn:hover {
+        background: #286b4d;
+    }
+
+    .rentals-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .rentals-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+    }
+
+    .rentals-table th {
+        padding: 15px 13px;
+        background: #f2f7f1;
+        color: #45634e;
+        font-size: 12px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .rentals-table td {
+        padding: 16px 13px;
+        border-bottom: 1px solid #edf0eb;
+        color: #58685b;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .rentals-table tbody tr:hover {
+        background: #fafcf9;
+    }
+
+    .rental-number {
+        color: #174d38;
+        font-weight: 800;
+    }
+
+    .rental-total {
+        color: #286b4d;
+        font-weight: 700;
+    }
+
+    .rental-status {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .status-menunggu_pembayaran {
+        background: #fff4df;
+        color: #a66b13;
+    }
+
+    .status-menunggu_verifikasi {
+        background: #eaf1ff;
+        color: #4268a5;
+    }
+
+    .status-disetujui {
+        background: #e7f5eb;
+        color: #287044;
+    }
+
+    .status-ditolak,
+    .status-kedaluwarsa {
+        background: #fcecea;
+        color: #ad443a;
+    }
+
+    .status-default {
+        background: #edf0ed;
+        color: #58685b;
+    }
+
+    .rentals-empty {
+        padding: 45px 15px;
+        text-align: center;
+        background: #f7faf6;
+        border-radius: 10px;
+    }
+
+    .rentals-empty h3 {
+        margin: 0 0 8px;
+        color: #174d38;
+    }
+
+    .rentals-empty p {
+        margin-bottom: 20px;
+        color: #89928b;
+        font-size: 13px;
+    }
+
+    .rentals-back {
+        display: inline-block;
+        margin-top: 22px;
+        color: #286b4d;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .rentals-pagination {
+        margin-top: 22px;
+        font-size: 13px;
+    }
+
+    .rentals-pagination nav {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .rentals-pagination a,
+    .rentals-pagination span {
+        color: #286b4d;
+    }
+
+    .rentals-pagination svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    @media(max-width: 600px) {
+        .my-rentals {
+            padding: 28px 14px 45px;
+        }
+
+        .my-rentals h1 {
+            font-size: 26px;
+        }
+
+        .rentals-card {
+            padding: 17px;
+        }
+
+        .rentals-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .rentals-btn {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="my-rentals">
+
+    {{-- HEADER --}}
+    <div class="rentals-header">
+        <div>
+            <span style="color:#89928b;font-size:11px;font-weight:700;letter-spacing:2px">
+                CAMPRENT RENTAL
+            </span>
+            <h1>Pengajuan Saya</h1>
+            <p>Pantau seluruh pengajuan penyewaan perlengkapanmu.</p>
         </div>
 
-        <div style="margin-top: 16px;">{{ $rentals->links() }}</div>
+        <a href="{{ route('rentals.create') }}" class="rentals-btn">
+            + Buat Pengajuan
+        </a>
     </div>
+
+    {{-- NOTIFIKASI --}}
+    @if (session('status'))
+        <div style="padding:14px;background:#edf8ef;color:#286b45;border-radius:9px;margin-bottom:18px">
+            {{ session('status') }}
+        </div>
+    @endif
+
+    {{-- DAFTAR PENGAJUAN --}}
+    <div class="rentals-card">
+
+        @if ($rentals->isEmpty())
+
+            <div class="rentals-empty">
+                <h3>Belum Ada Pengajuan</h3>
+                <p>Kamu belum memiliki pengajuan sewa perlengkapan.</p>
+                <a href="{{ route('rentals.create') }}" class="rentals-btn">
+                   Mulai Pengajuan
+                </a>
+            </div>
+
+        @else
+
+            <div class="rentals-table-wrap">
+                <table class="rentals-table">
+                    <thead>
+                        <tr>
+                            <th>No. Pengajuan</th>
+                            <th>Tanggal Mulai</th>
+                            <th>Rencana Kembali</th>
+                            <th>Total Biaya</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach ($rentals as $rental)
+                            @php
+                                $status = strtolower($rental->status);
+                                $statusClass = in_array($status, [
+                                    'menunggu_pembayaran',
+                                    'menunggu_verifikasi',
+                                    'disetujui',
+                                    'ditolak',
+                                    'kedaluwarsa'
+                                ]) ? 'status-' . $status : 'status-default';
+
+                                $statusLabel = ucfirst(str_replace('_', ' ', $status));
+                            @endphp
+
+                            <tr>
+                                <td class="rental-number">
+                                    #{{ $rental->id }}
+                                </td>
+
+                                <td>
+                                    {{ $rental->tanggal_mulai->format('d/m/Y') }}
+                                </td>
+
+                                <td>
+                                    {{ $rental->tanggal_kembali_rencana->format('d/m/Y') }}
+                                </td>
+
+                                <td class="rental-total">
+                                    Rp{{ number_format((float) $rental->total_biaya, 0, ',', '.') }}
+                                </td>
+
+                                <td>
+                                    <span class="rental-status {{ $statusClass }}">
+                                        {{ $statusLabel }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="rentals-pagination">
+                {{ $rentals->links() }}
+            </div>
+
+        @endif
+
+    </div>
+
+    <a href="{{ route('categories.browse') }}" class="rentals-back">
+        ← Kembali ke Kategori
+    </a>
+
+</div>
+
 @endsection
