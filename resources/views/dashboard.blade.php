@@ -610,3 +610,12 @@
                     <a href="{{ route('admin.rental-extensions.index') }}" class="ad-card">
                         <span class="ad-card-num">05</span>
                         <span class="ad-card-icon" aria-hidden="true">⏳</span>
+                        <h3>Perpanjangan Sewa</h3>
+                        <p> Kelola permintaan perpanjangan penyewaan.</p>
+                        <span class="ad-card-link">Kelola Perpanjangan →</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    @endif
+@endsection
