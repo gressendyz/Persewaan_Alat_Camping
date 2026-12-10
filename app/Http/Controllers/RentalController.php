@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Perlengkapan;
 use App\Models\Rental;
 use App\Services\RentalAvailability;
@@ -39,13 +40,46 @@ class RentalController extends Controller
                 'date_format:Y-m-d',
                 'after_or_equal:tanggal_mulai',
             ],
+            'kategori_id' => [
+                'nullable',
+                'integer',
+                'exists:categories,id',
+            ],
+            'kategori_ids' => ['nullable', 'array'],
+            'kategori_ids.*' => [
+                'integer',
+                'distinct',
+                'exists:categories,id',
+            ],
         ], $this->validationMessages());
 
-        $perlengkapans = Perlengkapan::query()
+        // Gabungkan kategori awal dan kategori tambahan
+        $kategoriIds = collect($tanggal['kategori_ids'] ?? [])
+            ->push($tanggal['kategori_id'] ?? null)
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        // Ambil kategori aktif
+        $categories = Category::query()
             ->where('is_active', true)
+            ->orderBy('name')
+            ->get();
+
+        // Ambil perlengkapan sesuai kategori yang dipilih
+        $query = Perlengkapan::query()
+            ->where('is_active', true);
+
+        if (!empty($kategoriIds)) {
+            $query->whereIn('kategori_id', $kategoriIds);
+        }
+
+        $perlengkapans = $query
             ->orderBy('nama')
             ->get();
 
+        // Hitung ketersediaan stok
         $sisaPerAlat = [];
 
         if (isset($tanggal['tanggal_mulai'], $tanggal['tanggal_kembali_rencana'])) {
@@ -58,21 +92,44 @@ class RentalController extends Controller
             }
         }
 
-        return view('rentals.create', compact('perlengkapans', 'tanggal', 'sisaPerAlat'));
+        return view('rentals.create', compact(
+            'perlengkapans',
+            'tanggal',
+            'sisaPerAlat',
+            'categories',
+            'kategoriIds'
+        ));
     }
 
     public function store(Request $request, RentalAvailability $availability): RedirectResponse
     {
         $validated = $request->validate([
-            'tanggal_mulai' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'tanggal_mulai' => [
+                'required',
+                'date_format:Y-m-d',
+                'after_or_equal:today',
+            ],
             'tanggal_kembali_rencana' => [
                 'required',
                 'date_format:Y-m-d',
                 'after_or_equal:tanggal_mulai',
             ],
+            'kategori_ids' => ['nullable', 'array'],
+            'kategori_ids.*' => [
+                'integer',
+                'distinct',
+                'exists:categories,id',
+            ],
             'jumlah' => ['required', 'array'],
-            'jumlah.*' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
+            'jumlah.*' => [
+                'nullable',
+                'integer',
+                'min:0',
+                'max:2147483647',
+            ],
         ], $this->validationMessages());
+
+        $kategoriIds = $validated['kategori_ids'] ?? [];
 
         $pilihan = array_filter(
             $validated['jumlah'],
@@ -86,7 +143,9 @@ class RentalController extends Controller
         }
 
         foreach (array_keys($pilihan) as $id) {
-            if (filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+            if (filter_var($id, FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1],
+            ]) === false) {
                 throw ValidationException::withMessages([
                     'jumlah' => 'Pilihan perlengkapan tidak valid.',
                 ]);
@@ -105,13 +164,17 @@ class RentalController extends Controller
             $request,
             $availability,
             $pilihan,
+            $kategoriIds,
             $tanggalMulai,
             $tanggalKembali,
             $durasi
         ) {
-            // Mengunci data perlengkapan agar tidak dipesan bersamaan melebihi stok
+            // Kunci perlengkapan dan batasi berdasarkan kategori
             $perlengkapans = Perlengkapan::query()
                 ->where('is_active', true)
+                ->when(!empty($kategoriIds), function ($query) use ($kategoriIds) {
+                    $query->whereIn('kategori_id', $kategoriIds);
+                })
                 ->whereKey(array_keys($pilihan))
                 ->orderBy('id')
                 ->lockForUpdate()
@@ -127,11 +190,11 @@ class RentalController extends Controller
 
                 if ($alat === null) {
                     throw ValidationException::withMessages([
-                        "jumlah.$id" => 'Perlengkapan sudah tidak aktif atau tidak tersedia.',
+                        "jumlah.$id" => 'Perlengkapan tidak sesuai kategori, sudah tidak aktif, atau tidak tersedia.',
                     ]);
                 }
 
-                // Memeriksa ulang stok setelah data perlengkapan dikunci
+                // Periksa ulang ketersediaan stok
                 $sisa = $availability->available(
                     $alat,
                     $tanggalMulai,
@@ -144,7 +207,6 @@ class RentalController extends Controller
                     ]);
                 }
 
-                // Tarif model berbentuk desimal dua digit
                 $tarifSen = (int) str_replace('.', '', $alat->tarif_harian);
                 $totalSen += $tarifSen * $jumlah * $durasi;
 
@@ -173,7 +235,6 @@ class RentalController extends Controller
 
             $rental->user()->associate($request->user());
 
-            // Menentukan status awal dan batas waktu pembayaran
             $rental->status = 'menunggu_pembayaran';
             $rental->expires_at = now()->addMinutes(5);
 
@@ -189,23 +250,23 @@ class RentalController extends Controller
     }
 
     private function validationMessages(): array
-{
-    return [
-        'tanggal_mulai.required' => 'Tanggal mulai wajib diisi.',
-        'tanggal_mulai.required_with' => 'Tanggal mulai wajib diisi.',
-        'tanggal_mulai.date_format' => 'Tanggal mulai tidak valid.',
-        'tanggal_mulai.after_or_equal' => 'Tanggal mulai sewa harus hari ini atau setelahnya.',
+    {
+        return [
+            'tanggal_mulai.required' => 'Tanggal mulai wajib diisi.',
+            'tanggal_mulai.required_with' => 'Tanggal mulai wajib diisi.',
+            'tanggal_mulai.date_format' => 'Tanggal mulai tidak valid.',
+            'tanggal_mulai.after_or_equal' => 'Tanggal mulai sewa harus hari ini atau setelahnya.',
 
-        'tanggal_kembali_rencana.required' => 'Tanggal kembali wajib diisi.',
-        'tanggal_kembali_rencana.required_with' => 'Tanggal kembali wajib diisi.',
-        'tanggal_kembali_rencana.date_format' => 'Tanggal kembali tidak valid.',
-        'tanggal_kembali_rencana.after_or_equal' => 'Tanggal kembali harus sama dengan atau setelah tanggal mulai sewa.',
+            'tanggal_kembali_rencana.required' => 'Tanggal kembali wajib diisi.',
+            'tanggal_kembali_rencana.required_with' => 'Tanggal kembali wajib diisi.',
+            'tanggal_kembali_rencana.date_format' => 'Tanggal kembali tidak valid.',
+            'tanggal_kembali_rencana.after_or_equal' => 'Tanggal kembali harus sama dengan atau setelah tanggal mulai sewa.',
 
-        'jumlah.required' => 'Pilih minimal satu perlengkapan.',
-        'jumlah.array' => 'Pilihan perlengkapan tidak valid.',
-        'jumlah.*.integer' => 'Jumlah sewa harus berupa bilangan bulat.',
-        'jumlah.*.min' => 'Jumlah sewa tidak boleh kurang dari 0.',
-        'jumlah.*.max' => 'Jumlah sewa melebihi batas yang diizinkan.',
-    ];
-}
+            'jumlah.required' => 'Pilih minimal satu perlengkapan.',
+            'jumlah.array' => 'Pilihan perlengkapan tidak valid.',
+            'jumlah.*.integer' => 'Jumlah sewa harus berupa bilangan bulat.',
+            'jumlah.*.min' => 'Jumlah sewa tidak boleh kurang dari 0.',
+            'jumlah.*.max' => 'Jumlah sewa melebihi batas yang diizinkan.',
+        ];
+    }
 }

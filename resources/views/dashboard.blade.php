@@ -4,343 +4,692 @@
 
 @section('content')
 
-<style>
-    .admin-dashboard {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding: 15px 0 40px;
-    }
-
-    .admin-welcome {
-        margin-bottom: 35px;
-    }
-
-    .admin-welcome h1 {
-        color: #174d38;
-        font-size: 30px;
-        margin: 0 0 8px;
-        font-weight: 800;
-    }
-
-    .admin-welcome p {
-        color: #777f77;
-        margin: 0;
-        font-size: 14px;
-    }
-
-    .admin-heading {
-        color: #26342c;
-        font-size: 19px;
-        margin: 0 0 18px;
-    }
-
-    .admin-stats {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 15px;
-        margin-bottom: 38px;
-    }
-
-    .admin-stat {
-        background: #fff;
-        border: 1px solid #eaece6;
-        border-radius: 12px;
-        padding: 20px;
-    }
-
-    .admin-stat-label {
-        color: #777f77;
-        font-size: 12px;
-        margin-bottom: 12px;
-    }
-
-    .admin-stat-value {
-        color: #174d38;
-        font-size: 29px;
-        font-weight: 800;
-        line-height: 1.2;
-    }
-
-    .admin-menu {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 15px;
-    }
-
-    .admin-menu-card {
-        display: block;
-        padding: 22px;
-        background: #fff;
-        border: 1px solid #eaece6;
-        border-radius: 12px;
-        text-decoration: none;
-        transition: 0.2s ease;
-    }
-
-    .admin-menu-card:hover {
-        border-color: #a9c3b1;
-        transform: translateY(-3px);
-        box-shadow: 0 7px 18px rgba(23,77,56,0.06);
-    }
-
-    .admin-menu-icon {
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #edf3ed;
-        border-radius: 9px;
-        font-size: 19px;
-        margin-bottom: 16px;
-    }
-
-    .admin-menu-card h3 {
-        color: #174d38;
-        font-size: 15px;
-        margin: 0 0 7px;
-    }
-
-    .admin-menu-card p {
-        color: #777f77;
-        font-size: 12px;
-        line-height: 1.7;
-        margin: 0 0 15px;
-    }
-
-    .admin-menu-link {
-        color: #286b4d;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
-    /* DASHBOARD PENYEWA */
-
-    .tenant-dashboard {
-        max-width: 1180px;
-        margin: 0 auto;
-    }
-
-    @media (max-width: 900px) {
-        .admin-stats {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .admin-menu {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media (max-width: 600px) {
+    <style>
         .admin-dashboard {
-            padding: 10px 0 30px;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 15px 0 40px;
+        }
+
+        /* ===== Gaya dasar (dipakai dashboard petugas) ===== */
+        .admin-welcome {
+            margin-bottom: 35px;
         }
 
         .admin-welcome h1 {
-            font-size: 24px;
+            color: #174d38;
+            font-size: 30px;
+            margin: 0 0 8px;
+            font-weight: 800;
+        }
+
+        .admin-welcome p {
+            color: #777f77;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .admin-heading {
+            color: #26342c;
+            font-size: 19px;
+            margin: 0 0 18px;
         }
 
         .admin-stats {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 38px;
         }
 
         .admin-stat {
-            padding: 15px;
+            background: #fff;
+            border: 1px solid #eaece6;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .admin-stat-label {
+            color: #777f77;
+            font-size: 12px;
+            margin-bottom: 12px;
         }
 
         .admin-stat-value {
-            font-size: 24px;
+            color: #174d38;
+            font-size: 29px;
+            font-weight: 800;
+            line-height: 1.2;
         }
 
         .admin-menu {
-            grid-template-columns: 1fr;
-            gap: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
         }
-    }
-</style>
 
-@php
-    $role = auth()->user()->role?->name;
-@endphp
+        .admin-menu-card {
+            display: block;
+            padding: 22px;
+            background: #fff;
+            border: 1px solid #eaece6;
+            border-radius: 12px;
+            color: #174d38;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
 
-@if ($role === 'admin')
+        .admin-menu-card:hover {
+            border-color: #a9c3b1;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgb(23 77 56 / 6%);
+        }
 
-    <div class="admin-dashboard">
+        .admin-menu-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf3ed;
+            border-radius: 9px;
+            font-size: 19px;
+            margin-bottom: 16px;
+        }
 
-        {{-- HEADER --}}
-        <section class="admin-welcome">
-            <h1>Selamat Datang, {{ auth()->user()->name }}.</h1>
-            <p>
-                Kelola aktivitas penyewaan dan perlengkapan
-                camping CampRent melalui halaman ini.
-            </p>
-        </section>
+        .admin-menu-card h3 {
+            color: #174d38;
+            font-size: 15px;
+            margin: 0 0 7px;
+        }
 
-        {{-- STATISTIK --}}
-        <h2 class="admin-heading">Ringkasan Data</h2>
+        .admin-menu-card p {
+            color: #777f77;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0 0 15px;
+        }
 
-        <section class="admin-stats">
+        .admin-menu-link {
+            color: #286b4d;
+            font-size: 12px;
+            font-weight: 700;
+        }
 
-            <div class="admin-stat">
-                <div class="admin-stat-label">Kategori</div>
-                <div class="admin-stat-value">{{ $totalKategori ?? 0 }}</div>
-            </div>
+        /* ===== Dashboard admin ===== */
+        .ad-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #b0703f;
+            margin: 0 0 14px;
+        }
 
-            <div class="admin-stat">
-                <div class="admin-stat-label">Perlengkapan</div>
-                <div class="admin-stat-value">{{ $totalPerlengkapan ?? 0 }}</div>
-            </div>
+        /* Banner */
+        .ad-hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 36px;
+            align-items: center;
+            background: #efece1;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 46px;
+        }
 
-            <div class="admin-stat">
-                <div class="admin-stat-label">Pengajuan Sewa</div>
-                <div class="admin-stat-value">{{ $totalPengajuan ?? 0 }}</div>
-            </div>
+        .ad-hero h1 {
+            font-size: 38px;
+            line-height: 1.15;
+            color: #174d38;
+            margin: 0 0 16px;
+            font-weight: 800;
+        }
 
-            <div class="admin-stat">
-                <div class="admin-stat-label">Pembayaran Menunggu</div>
-                <div class="admin-stat-value">{{ $pembayaranMenunggu ?? 0 }}</div>
-            </div>
+        .ad-hero h1 span {
+            color: #b0703f;
+        }
 
-            <div class="admin-stat">
-                <div class="admin-stat-label">Serah Terima</div>
-                <div class="admin-stat-value">{{ $totalSerahTerima ?? 0 }}</div>
-            </div>
+        .ad-lead {
+            color: #5d6b62;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 460px;
+            margin: 0 0 24px;
+        }
 
-        </section>
+        .ad-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
 
-        {{-- MENU --}}
-        <h2 class="admin-heading">Menu Pengelolaan</h2>
+        .ad-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #174d38;
+            color: #fff !important;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1.5px solid #174d38;
+            transition: 0.2s ease;
+        }
 
-        <section class="admin-menu">
+        .ad-btn:hover {
+            background: #0f3a29;
+            border-color: #0f3a29;
+        }
 
-            <a href="{{ route('categories.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">▦</div>
-                <h3>Kategori Alat</h3>
-                <p>Kelola kategori perlengkapan camping.</p>
-                <span class="admin-menu-link">Kelola Kategori →</span>
-            </a>
+        .ad-btn--ghost {
+            background: transparent;
+            color: #174d38 !important;
+        }
 
-            <a href="{{ route('perlengkapan.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">⛺</div>
-                <h3>Data Perlengkapan</h3>
-                <p>Kelola data alat, harga sewa, dan stok.</p>
-                <span class="admin-menu-link">Kelola Perlengkapan →</span>
-            </a>
+        .ad-btn--ghost:hover {
+            background: #174d38;
+            color: #fff !important;
+        }
 
-            <a href="{{ route('admin.rentals.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">▤</div>
-                <h3>Pengajuan Sewa</h3>
-                <p>Pantau dan proses pengajuan penyewaan.</p>
-                <span class="admin-menu-link">Lihat Pengajuan →</span>
-            </a>
+        .ad-checks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 12px;
+            color: #5d6b62;
+        }
 
-            <a href="{{ route('admin.payments.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">◇</div>
-                <h3>Pembayaran</h3>
-                <p>Periksa dan verifikasi pembayaran pelanggan.</p>
-                <span class="admin-menu-link">Kelola Pembayaran →</span>
-            </a>
+        .ad-checks span::before {
+            content: "✓";
+            margin-right: 8px;
+            color: #174d38;
+            font-weight: 700;
+        }
 
-            <a href="{{ route('handovers.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">↔</div>
-                <h3>Serah Terima</h3>
-                <p>Catat penyerahan alat kepada penyewa.</p>
-                <span class="admin-menu-link">Kelola Serah Terima →</span>
-            </a>
+        .ad-hero-visual {
+            position: relative;
+            min-height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #2f6f4f;
+            background-size: cover;
+            background-position: center;
+        }
 
-            <a href="{{ route('payment-methods.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">₿</div>
-                <h3>Metode Pembayaran</h3>
-                <p>Atur metode pembayaran yang tersedia.</p>
-                <span class="admin-menu-link">Kelola Metode →</span>
-            </a>
+        .ad-hero-caption {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            background: rgba(23, 77, 56, 0.92);
+            color: #fff;
+            border-radius: 10px;
+            padding: 14px 18px;
+        }
 
-            <a href="{{ route('admin.rental-extensions.index') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">↗</div>
-                <h3>Perpanjangan Sewa</h3>
-                <p>Periksa dan proses pengajuan perpanjangan sewa.</p>
-                <span class="admin-menu-link">Kelola Perpanjangan →</span>
-            </a>
+        .ad-hero-caption small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #cfe3d6;
+            margin-bottom: 4px;
+        }
 
-            <a href="{{ route('admin.reports.top-equipment') }}" class="admin-menu-card">
-                <div class="admin-menu-icon">▥</div>
-                <h3>Laporan Alat Terlaris</h3>
-                <p>Lihat laporan perlengkapan yang paling sering disewa.</p>
-                <span class="admin-menu-link">Lihat Laporan →</span>
-            </a>
+        .ad-hero-caption strong {
+            font-size: 17px;
+        }
 
-        </section>
+        /* Kepala bagian */
+        .ad-section {
+            margin-bottom: 52px;
+        }
 
-    </div>
+        .ad-section-head {
+            text-align: center;
+            margin-bottom: 26px;
+        }
 
-@elseif ($role === 'penyewa')
+        .ad-section-head .ad-eyebrow {
+            margin-bottom: 8px;
+        }
 
-    {{-- DASHBOARD PENYEWA --}}
-    <div class="tenant-dashboard">
+        .ad-section-head h2 {
+            font-size: 28px;
+            color: #174d38;
+            margin: 0 0 8px;
+            font-weight: 800;
+        }
 
-        <section class="dashboard-header">
-            <h1 class="page-title">
-                Halo, {{ auth()->user()->name }}!
-            </h1>
+        .ad-section-head p {
+            margin: 0;
+            color: #6b7a70;
+            font-size: 14px;
+        }
 
-            <p class="page-description">
-                Selamat datang di CampRent. Temukan perlengkapan camping
-                dan ajukan penyewaan dengan mudah.
-            </p>
-        </section>
+        /* Kartu ringkasan */
+        .ad-stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+        }
 
-        <h2>Dashboard Penyewa</h2>
+        .ad-stat {
+            background: #fff;
+            border: 1px solid #e6e3d6;
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
 
-        <section class="features">
+        .ad-stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
 
-            <a href="{{ route('categories.browse') }}"
-               class="card"
-               style="text-decoration: none; color: inherit; display: block;">
-                <h3>⛺ Kategori Alat</h3>
-                <p>
-                    Lihat berbagai kategori perlengkapan camping
-                    yang tersedia untuk disewa.
-                </p>
-                <strong>Lihat Kategori →</strong>
-            </a>
+        .ad-stat-label {
+            color: #6b7a70;
+            font-size: 12px;
+            font-weight: 600;
+        }
 
-            <a href="{{ route('rentals.create') }}"
-               class="card"
-               style="text-decoration: none; color: inherit; display: block;">
-                <h3>📋 Layanan CampRent</h3>
-                <p>
-                    Nikmati kemudahan menyewa perlengkapan
-                    untuk kegiatan camping dan outdoor.
-                </p>
-                <strong>Mulai Sewa →</strong>
-            </a>
+        .ad-stat-icon {
+            font-size: 18px;
+        }
 
-        </section>
+        .ad-stat-value {
+            color: #174d38;
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
 
-    </div>
+        .ad-stat--alert {
+            background: #fff8e8;
+            border-color: #f0d08a;
+        }
 
-@elseif ($role === 'petugas')
+        .ad-stat-note {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #92400e;
+            background: #fde9b8;
+            padding: 3px 9px;
+            border-radius: 999px;
+            text-decoration: none;
+        }
 
-    {{-- DASHBOARD PETUGAS --}}
-    <section class="dashboard-header">
-        <h1 class="page-title">Dashboard Petugas</h1>
-    </section>
+        /* Kartu menu */
+        .ad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
 
-    <section class="features">
-        <a href="{{ route('handovers.index') }}" class="card">
-            <h3>Serah Terima Alat</h3>
-            <p>Catat penyerahan alat kepada penyewa.</p>
-        </a>
-    </section>
+        .ad-card {
+            position: relative;
+            display: block;
+            background: #fff;
+            border: 1px solid #e6e3d6;
+            border-radius: 14px;
+            padding: 24px;
+            color: #174d38;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
 
-@else
+        .ad-card:hover {
+            border-color: #b0c8b8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgb(23 77 56 / 8%);
+        }
 
-    <div class="card">
-        <h2>Akses Dashboard Belum Tersedia</h2>
-        <p>Role akun kamu belum dikenali. Silakan hubungi administrator.</p>
-    </div>
+        .ad-card:focus-visible {
+            outline: 2px solid #286b4d;
+            outline-offset: 3px;
+        }
 
-@endif
+        .ad-card-num {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            font-size: 26px;
+            font-weight: 800;
+            color: #dcdfd0;
+        }
 
+        .ad-card-icon {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 18px;
+            line-height: 1;
+        }
+
+        .ad-card h3 {
+            color: #174d38;
+            font-size: 16px;
+            margin: 0 0 8px;
+        }
+
+        .ad-card p {
+            color: #6b7a70;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0 0 16px;
+        }
+
+        .ad-card-link {
+            color: #b0703f;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .admin-stats {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .admin-menu {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .ad-hero {
+                grid-template-columns: 1fr;
+                padding: 28px;
+            }
+
+            .ad-hero-visual {
+                min-height: 220px;
+            }
+
+            .ad-stats {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .ad-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .admin-dashboard {
+                padding: 10px 0 30px;
+            }
+
+            .admin-welcome h1 {
+                font-size: 24px;
+            }
+
+            .admin-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .admin-stat {
+                padding: 15px;
+            }
+
+            .admin-stat-value {
+                font-size: 24px;
+            }
+
+            .admin-menu {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .ad-hero {
+                padding: 22px 18px;
+            }
+
+            .ad-hero h1 {
+                font-size: 28px;
+            }
+
+            .ad-section-head h2 {
+                font-size: 22px;
+            }
+
+            .ad-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .ad-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+    </style>
+
+    @php
+        $user = auth()->user();
+        $role = $user?->role?->name;
+    @endphp
+
+    @if ($role === 'admin')
+        @php
+            $adaPembayaranMenunggu = ($pembayaranMenunggu ?? 0) > 0;
+        @endphp
+
+        <div class="admin-dashboard">
+            {{-- Banner --}}
+            <section class="ad-hero">
+                <div>
+                    <p class="ad-eyebrow">
+                        Panel Admin · {{ now('Asia/Jakarta')->locale('id')->isoFormat('dddd, D MMMM Y') }}
+                    </p>
+
+                    <h1>Selamat Datang, <span>{{ $user->name }}.</span></h1>
+
+                    <p class="ad-lead">
+                        Kelola aktivitas penyewaan dan perlengkapan camping CampRent dari satu halaman.
+                    </p>
+
+                    <div class="ad-actions">
+                        <a href="{{ route('admin.rentals.index') }}" class="ad-btn">
+                            Tinjau Pengajuan
+                        </a>
+                    </div>
+
+                    <div class="ad-checks">
+                        <span>{{ $totalPerlengkapan ?? 0 }} jenis alat</span>
+                        <span>{{ $totalPengajuan ?? 0 }} pengajuan</span>
+                        <span>{{ $totalSerahTerima ?? 0 }} serah terima</span>
+                    </div>
+                </div>
+
+                <div class="ad-hero-visual"
+                    style="background-image: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.3) 100%), url('{{ asset('images/dashboard-camping.webp') }}');">
+
+                    <div class="ad-hero-caption">
+                        <small>Kelola dengan mudah</small>
+                        <strong>Pantau. Proses. Siap berpetualang.</strong>
+                    </div>
+                </div>
+            </section>
+
+            {{-- Ringkasan data --}}
+            <section class="ad-section" aria-label="Ringkasan data penyewaan">
+                <div class="ad-section-head">
+                    <p class="ad-eyebrow">Ringkasan</p>
+                    <h2>Kondisi Usaha Saat Ini</h2>
+                    <p>Angka terkini dari seluruh data penyewaan.</p>
+                </div>
+
+                <div class="ad-stats">
+                    <div class="ad-stat">
+                        <div class="ad-stat-top">
+                            <span class="ad-stat-label">Kategori</span>
+                            <span class="ad-stat-icon" aria-hidden="true">🗂️</span>
+                        </div>
+                        <div class="ad-stat-value">{{ $totalKategori ?? 0 }}</div>
+                    </div>
+
+                    <div class="ad-stat">
+                        <div class="ad-stat-top">
+                            <span class="ad-stat-label">Perlengkapan</span>
+                            <span class="ad-stat-icon" aria-hidden="true">⛺</span>
+                        </div>
+                        <div class="ad-stat-value">{{ $totalPerlengkapan ?? 0 }}</div>
+                    </div>
+
+                    <div class="ad-stat">
+                        <div class="ad-stat-top">
+                            <span class="ad-stat-label">Pengajuan Sewa</span>
+                            <span class="ad-stat-icon" aria-hidden="true">📋</span>
+                        </div>
+                        <div class="ad-stat-value">{{ $totalPengajuan ?? 0 }}</div>
+                    </div>
+
+                    <div class="ad-stat {{ $adaPembayaranMenunggu ? 'ad-stat--alert' : '' }}">
+                        <div class="ad-stat-top">
+                            <span class="ad-stat-label">Pembayaran Menunggu</span>
+                            <span class="ad-stat-icon" aria-hidden="true">💳</span>
+                        </div>
+                        <div class="ad-stat-value">{{ $pembayaranMenunggu ?? 0 }}</div>
+
+                        @if ($adaPembayaranMenunggu)
+                            <a href="{{ route('admin.payments.index') }}" class="ad-stat-note">
+                                Perlu diperiksa →
+                            </a>
+                        @endif
+                    </div>
+
+                    <div class="ad-stat">
+                        <div class="ad-stat-top">
+                            <span class="ad-stat-label">Serah Terima</span>
+                            <span class="ad-stat-icon" aria-hidden="true">🤝</span>
+                        </div>
+                        <div class="ad-stat-value">{{ $totalSerahTerima ?? 0 }}</div>
+                    </div>
+                </div>
+            </section>
+
+            {{-- Alur transaksi --}}
+            <section class="ad-section" aria-label="Menu Transaksi">
+                <div class="ad-section-head">
+                    <p class="ad-eyebrow">Alur Transaksi</p>
+                    <h2>Kelola Penyewaan dari Awal sampai Akhir</h2>
+                    <p>Dari pengajuan penyewa sampai alat kembali ke gudang.</p>
+                </div>
+
+                <div class="ad-grid">
+                    {{-- 01 Pengajuan Sewa --}}
+                    <a href="{{ route('admin.rentals.index') }}" class="ad-card">
+                        <span class="ad-card-num">01</span>
+                        <span class="ad-card-icon" aria-hidden="true">📋</span>
+                        <h3>Pengajuan Sewa</h3>
+                        <p>Pantau dan proses pengajuan penyewaan.</p>
+                        <span class="ad-card-link">Lihat Pengajuan →</span>
+                    </a>
+
+                    {{-- 02 Pembayaran --}}
+                    <a href="{{ route('admin.payments.index') }}" class="ad-card">
+                        <span class="ad-card-num">02</span>
+                        <span class="ad-card-icon" aria-hidden="true">💳</span>
+                        <h3>Pembayaran</h3>
+                        <p>Periksa dan verifikasi pembayaran pelanggan.</p>
+                        <span class="ad-card-link">Kelola Pembayaran →</span>
+                    </a>
+
+                    {{-- 03 Serah Terima --}}
+                    <a href="{{ route('handovers.index') }}" class="ad-card">
+                        <span class="ad-card-num">03</span>
+                        <span class="ad-card-icon" aria-hidden="true">🤝</span>
+                        <h3>Serah Terima</h3>
+                        <p>Catat penyerahan alat kepada penyewa.</p>
+                        <span class="ad-card-link">Kelola Serah Terima →</span>
+                    </a>
+
+                    {{-- 04 Pengembalian Alat --}}
+                    <a href="{{ route('rental-returns.index') }}" class="ad-card">
+                        <span class="ad-card-num">04</span>
+                        <span class="ad-card-icon" aria-hidden="true">📥</span>
+                        <h3>Pengembalian Alat</h3>
+                        <p>Catat alat yang kembali, hitung denda, dan perbarui stok.</p>
+                        <span class="ad-card-link">Kelola Pengembalian →</span>
+                    </a>
+
+                    {{-- 05 Perpanjangan Sewa --}}
+                    <a href="{{ route('admin.rental-extensions.index') }}" class="ad-card">
+                        <span class="ad-card-num">05</span>
+                        <span class="ad-card-icon" aria-hidden="true">⏳</span>
+                        <h3>Perpanjangan Sewa</h3>
+                        <p>Kelola permintaan perpanjangan penyewaan.</p>
+                        <span class="ad-card-link">Kelola Perpanjangan →</span>
+                    </a>
+
+                    {{-- 06 Laporan Alat Terlaris --}}
+                    <a href="{{ route('admin.reports.top-equipment') }}" class="ad-card">
+                        <span class="ad-card-num">06</span>
+                        <span class="ad-card-icon" aria-hidden="true">📊</span>
+                        <h3>Laporan Alat Terlaris</h3>
+                        <p>Lihat perlengkapan yang paling banyak disewa untuk mengetahui produk favorit pelanggan.</p>
+                        <span class="ad-card-link">Lihat Laporan →</span>
+                    </a>
+
+                    {{-- 07 Data Barang --}}
+                    <a href="{{ route('perlengkapan.index') }}" class="ad-card">
+                        <span class="ad-card-num">07</span>
+                        <span class="ad-card-icon" aria-hidden="true">⛺</span>
+                        <h3>Data Barang</h3>
+                        <p>Kelola data perlengkapan camping, harga sewa, dan stok barang.</p>
+                        <span class="ad-card-link">Kelola Barang →</span>
+                    </a>
+
+                    {{-- 08 Data Kategori --}}
+                    <a href="{{ route('categories.index') }}" class="ad-card">
+                        <span class="ad-card-num">08</span>
+                        <span class="ad-card-icon" aria-hidden="true">🗂️</span>
+                        <h3>Data Kategori</h3>
+                        <p>Kelola kategori perlengkapan camping yang tersedia.</p>
+                        <span class="ad-card-link">Kelola Kategori →</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        @elseif ($role === 'petugas')
+        <div class="admin-dashboard">
+            <section class="admin-welcome">
+                <h1>Selamat Datang, {{ $user->name }}.</h1>
+                <p>Pantau alat yang masih disewa dan catat kondisi alat yang dikembalikan.</p>
+            </section>
+
+            <h2 class="admin-heading">Ringkasan Pengembalian</h2>
+
+            <section class="admin-stats" aria-label="Ringkasan pengembalian alat">
+                @foreach ([
+                    'Belum Kembali' => $totalBelumKembali,
+                    'Kembali Baik' => $totalKembaliBaik,
+                    'Kembali Rusak' => $totalKembaliRusak,
+                    'Hilang' => $totalHilang,
+                ] as $label => $total)
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">{{ $label }}</div>
+                        <div class="admin-stat-value">
+                            {{ number_format($total, 0, ',', '.') }} unit
+                        </div>
+                    </div>
+                @endforeach
+            </section>
+
+            <section class="admin-menu" aria-label="Menu Petugas">
+                <a href="{{ route('rental-returns.index') }}" class="admin-menu-card">
+                    <div class="admin-menu-icon" aria-hidden="true">↩</div>
+                    <h3>Pengembalian Alat</h3>
+                    <p>Periksa kelengkapan dan kondisi alat yang dikembalikan.</p>
+                    <span class="admin-menu-link">Lihat Pengembalian →</span>
+                </a>
+            </section>
+        </div>
+    @endif
 @endsection

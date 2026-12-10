@@ -239,7 +239,7 @@
                 <h3>Belum Ada Pengajuan</h3>
                 <p>Kamu belum memiliki pengajuan sewa perlengkapan.</p>
                 <a href="{{ route('rentals.create') }}" class="rentals-btn">
-                    Mulai Pengajuan
+                   Mulai Pengajuan
                 </a>
             </div>
 
@@ -308,8 +308,8 @@
 
     </div>
 
-    <a href="{{ route('dashboard') }}" class="rentals-back">
-        ← Kembali ke Dashboard
+    <a href="{{ route('categories.browse') }}" class="rentals-back">
+        ← Kembali ke Kategori
     </a>
 
 </div>
