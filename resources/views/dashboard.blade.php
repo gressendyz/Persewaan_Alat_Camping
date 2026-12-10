@@ -638,6 +638,15 @@
                         <p>Kelola kategori perlengkapan camping yang tersedia.</p>
                         <span class="ad-card-link">Kelola Kategori →</span>
                     </a>
+
+                    <a href="{{ route('payment-methods.index') }}" class="ad-card">
+                        <span class="ad-card-num">08</span>
+                        <span class="ad-card-icon" aria-hidden="true">💳</span>
+                        <h3>Metode Pembayaran</h3>
+                        <p>Kelola metode pembayaran yang tersedia untuk penyewaan.</p>
+                        <span class="ad-card-link">Kelola Metode Pembayaran →</span>
+                    </a>
+
                 </div>
             </section>
         </div>
