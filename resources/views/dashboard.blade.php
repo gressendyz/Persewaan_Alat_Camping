@@ -503,8 +503,8 @@
                     </div>
                 </div>
 
-                <div class="ad-hero-visual"
-                    style="background-image: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.3) 100%), url('{{ asset('images/tenda-camping.webp') }}');">
+                    <div class="ad-hero-visual"
+                        style="background-image: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.3) 100%), url('{{ asset('images/dashboard-camping.webp') }}');">
                     <div class="ad-hero-caption">
                         <small>Kelola dengan mudah</small>
                         <strong>Pantau. Proses. Siap berpetualang.</strong>
