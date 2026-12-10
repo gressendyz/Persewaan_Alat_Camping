@@ -122,7 +122,7 @@
     <div class="store-product-grid">
 
         {{-- TENDA CAMPING --}}
-        <a href="{{ route('categories.products', 1) }}"
+        <a href="{{ route('categories.products', 11) }}"
            class="store-product-card">
 
             <div class="store-product-image">
@@ -150,7 +150,7 @@
         </a>
 
         {{-- CARRIER GUNUNG --}}
-        <a href="{{ route('categories.products', 4) }}"
+        <a href="{{ route('categories.products', 12) }}"
            class="store-product-card">
 
             <div class="store-product-image">
@@ -206,7 +206,7 @@
         </a>
 
         {{-- SLEEPING BAG --}}
-        <a href="{{ route('categories.products', 6) }}"
+        <a href="{{ route('categories.products', 13) }}"
            class="store-product-card">
 
             <div class="store-product-image">
