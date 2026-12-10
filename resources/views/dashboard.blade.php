@@ -116,7 +116,7 @@
             font-weight: 700;
         }
 
-        /* ===== Dashboard admin: mengikuti gaya login dan beranda ===== */
+        /* ===== Dashboard admin ===== */
         .ad-eyebrow {
             font-size: 11px;
             font-weight: 700;
@@ -486,14 +486,17 @@
                     <p class="ad-eyebrow">
                         Panel Admin · {{ now('Asia/Jakarta')->locale('id')->isoFormat('dddd, D MMMM Y') }}
                     </p>
+
                     <h1>Selamat Datang, <span>{{ $user->name }}.</span></h1>
+
                     <p class="ad-lead">
                         Kelola aktivitas penyewaan dan perlengkapan camping CampRent dari satu halaman.
                     </p>
 
                     <div class="ad-actions">
-                        <a href="{{ route('admin.rentals.index') }}" class="ad-btn">Tinjau Pengajuan <span>→</span></a>
-                        <a href="{{ route('rental-returns.create') }}" class="ad-btn ad-btn--ghost">Catat Pengembalian</a>
+                        <a href="{{ route('admin.rentals.index') }}" class="ad-btn">
+                            Tinjau Pengajuan
+                        </a>
                     </div>
 
                     <div class="ad-checks">
@@ -503,8 +506,9 @@
                     </div>
                 </div>
 
-                    <div class="ad-hero-visual"
-                        style="background-image: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.3) 100%), url('{{ asset('images/dashboard-camping.webp') }}');">
+                <div class="ad-hero-visual"
+                    style="background-image: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.3) 100%), url('{{ asset('images/dashboard-camping.webp') }}');">
+
                     <div class="ad-hero-caption">
                         <small>Kelola dengan mudah</small>
                         <strong>Pantau. Proses. Siap berpetualang.</strong>
@@ -551,8 +555,11 @@
                             <span class="ad-stat-icon" aria-hidden="true">💳</span>
                         </div>
                         <div class="ad-stat-value">{{ $pembayaranMenunggu ?? 0 }}</div>
+
                         @if ($adaPembayaranMenunggu)
-                            <a href="{{ route('admin.payments.index') }}" class="ad-stat-note">Perlu diperiksa →</a>
+                            <a href="{{ route('admin.payments.index') }}" class="ad-stat-note">
+                                Perlu diperiksa →
+                            </a>
                         @endif
                     </div>
 
@@ -575,6 +582,7 @@
                 </div>
 
                 <div class="ad-grid">
+                    {{-- 01 Pengajuan Sewa --}}
                     <a href="{{ route('admin.rentals.index') }}" class="ad-card">
                         <span class="ad-card-num">01</span>
                         <span class="ad-card-icon" aria-hidden="true">📋</span>
@@ -583,6 +591,7 @@
                         <span class="ad-card-link">Lihat Pengajuan →</span>
                     </a>
 
+                    {{-- 02 Pembayaran --}}
                     <a href="{{ route('admin.payments.index') }}" class="ad-card">
                         <span class="ad-card-num">02</span>
                         <span class="ad-card-icon" aria-hidden="true">💳</span>
@@ -591,6 +600,7 @@
                         <span class="ad-card-link">Kelola Pembayaran →</span>
                     </a>
 
+                    {{-- 03 Serah Terima --}}
                     <a href="{{ route('handovers.index') }}" class="ad-card">
                         <span class="ad-card-num">03</span>
                         <span class="ad-card-icon" aria-hidden="true">🤝</span>
@@ -599,6 +609,7 @@
                         <span class="ad-card-link">Kelola Serah Terima →</span>
                     </a>
 
+                    {{-- 04 Pengembalian Alat --}}
                     <a href="{{ route('rental-returns.index') }}" class="ad-card">
                         <span class="ad-card-num">04</span>
                         <span class="ad-card-icon" aria-hidden="true">📥</span>
@@ -607,12 +618,40 @@
                         <span class="ad-card-link">Kelola Pengembalian →</span>
                     </a>
 
+                    {{-- 05 Perpanjangan Sewa --}}
                     <a href="{{ route('admin.rental-extensions.index') }}" class="ad-card">
                         <span class="ad-card-num">05</span>
                         <span class="ad-card-icon" aria-hidden="true">⏳</span>
                         <h3>Perpanjangan Sewa</h3>
-                        <p> Kelola permintaan perpanjangan penyewaan.</p>
+                        <p>Kelola permintaan perpanjangan penyewaan.</p>
                         <span class="ad-card-link">Kelola Perpanjangan →</span>
+                    </a>
+
+                    {{-- 06 Laporan Alat Terlaris --}}
+                    <a href="{{ route('admin.reports.top-equipment') }}" class="ad-card">
+                        <span class="ad-card-num">06</span>
+                        <span class="ad-card-icon" aria-hidden="true">📊</span>
+                        <h3>Laporan Alat Terlaris</h3>
+                        <p>Lihat perlengkapan yang paling banyak disewa untuk mengetahui produk favorit pelanggan.</p>
+                        <span class="ad-card-link">Lihat Laporan →</span>
+                    </a>
+
+                    {{-- 07 Data Barang --}}
+                    <a href="{{ route('perlengkapan.index') }}" class="ad-card">
+                        <span class="ad-card-num">07</span>
+                        <span class="ad-card-icon" aria-hidden="true">⛺</span>
+                        <h3>Data Barang</h3>
+                        <p>Kelola data perlengkapan camping, harga sewa, dan stok barang.</p>
+                        <span class="ad-card-link">Kelola Barang →</span>
+                    </a>
+
+                    {{-- 08 Data Kategori --}}
+                    <a href="{{ route('categories.index') }}" class="ad-card">
+                        <span class="ad-card-num">08</span>
+                        <span class="ad-card-icon" aria-hidden="true">🗂️</span>
+                        <h3>Data Kategori</h3>
+                        <p>Kelola kategori perlengkapan camping yang tersedia.</p>
+                        <span class="ad-card-link">Kelola Kategori →</span>
                     </a>
                 </div>
             </section>
