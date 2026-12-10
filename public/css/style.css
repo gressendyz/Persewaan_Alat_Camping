@@ -1438,3 +1438,32 @@ h1, h2, h3, .store-brand {
         flex: 1 1 auto;
     }
 }
+
+
+/* ===================================
+   GLOBAL PAGE LAYOUT - CAMPR​ENT
+   =================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Area konten seluruh halaman */
+.container.main,
+.store-main {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}

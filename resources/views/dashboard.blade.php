@@ -493,12 +493,6 @@
                         Kelola aktivitas penyewaan dan perlengkapan camping CampRent dari satu halaman.
                     </p>
 
-                    <div class="ad-actions">
-                        <a href="{{ route('admin.rentals.index') }}" class="ad-btn">
-                            Tinjau Pengajuan
-                        </a>
-                    </div>
-
                     <div class="ad-checks">
                         <span>{{ $totalPerlengkapan ?? 0 }} jenis alat</span>
                         <span>{{ $totalPengajuan ?? 0 }} pengajuan</span>
@@ -582,72 +576,63 @@
                 </div>
 
                 <div class="ad-grid">
-                    {{-- 01 Pengajuan Sewa --}}
-                    <a href="{{ route('admin.rentals.index') }}" class="ad-card">
-                        <span class="ad-card-num">01</span>
-                        <span class="ad-card-icon" aria-hidden="true">📋</span>
-                        <h3>Pengajuan Sewa</h3>
-                        <p>Pantau dan proses pengajuan penyewaan.</p>
-                        <span class="ad-card-link">Lihat Pengajuan →</span>
-                    </a>
-
-                    {{-- 02 Pembayaran --}}
+                    {{-- 01 Pembayaran --}}
                     <a href="{{ route('admin.payments.index') }}" class="ad-card">
-                        <span class="ad-card-num">02</span>
+                        <span class="ad-card-num">01</span>
                         <span class="ad-card-icon" aria-hidden="true">💳</span>
                         <h3>Pembayaran</h3>
                         <p>Periksa dan verifikasi pembayaran pelanggan.</p>
                         <span class="ad-card-link">Kelola Pembayaran →</span>
                     </a>
 
-                    {{-- 03 Serah Terima --}}
+                    {{-- 02 Serah Terima --}}
                     <a href="{{ route('handovers.index') }}" class="ad-card">
-                        <span class="ad-card-num">03</span>
+                        <span class="ad-card-num">02</span>
                         <span class="ad-card-icon" aria-hidden="true">🤝</span>
                         <h3>Serah Terima</h3>
                         <p>Catat penyerahan alat kepada penyewa.</p>
                         <span class="ad-card-link">Kelola Serah Terima →</span>
                     </a>
 
-                    {{-- 04 Pengembalian Alat --}}
+                    {{-- 03 Pengembalian Alat --}}
                     <a href="{{ route('rental-returns.index') }}" class="ad-card">
-                        <span class="ad-card-num">04</span>
+                        <span class="ad-card-num">03</span>
                         <span class="ad-card-icon" aria-hidden="true">📥</span>
                         <h3>Pengembalian Alat</h3>
                         <p>Catat alat yang kembali, hitung denda, dan perbarui stok.</p>
                         <span class="ad-card-link">Kelola Pengembalian →</span>
                     </a>
 
-                    {{-- 05 Perpanjangan Sewa --}}
+                    {{-- 04 Perpanjangan Sewa --}}
                     <a href="{{ route('admin.rental-extensions.index') }}" class="ad-card">
-                        <span class="ad-card-num">05</span>
+                        <span class="ad-card-num">04</span>
                         <span class="ad-card-icon" aria-hidden="true">⏳</span>
                         <h3>Perpanjangan Sewa</h3>
                         <p>Kelola permintaan perpanjangan penyewaan.</p>
                         <span class="ad-card-link">Kelola Perpanjangan →</span>
                     </a>
 
-                    {{-- 06 Laporan Alat Terlaris --}}
+                    {{-- 05 Laporan Alat Terlaris --}}
                     <a href="{{ route('admin.reports.top-equipment') }}" class="ad-card">
-                        <span class="ad-card-num">06</span>
+                        <span class="ad-card-num">05</span>
                         <span class="ad-card-icon" aria-hidden="true">📊</span>
                         <h3>Laporan Alat Terlaris</h3>
                         <p>Lihat perlengkapan yang paling banyak disewa untuk mengetahui produk favorit pelanggan.</p>
                         <span class="ad-card-link">Lihat Laporan →</span>
                     </a>
 
-                    {{-- 07 Data Barang --}}
+                    {{-- 06 Data Barang --}}
                     <a href="{{ route('perlengkapan.index') }}" class="ad-card">
-                        <span class="ad-card-num">07</span>
+                        <span class="ad-card-num">06</span>
                         <span class="ad-card-icon" aria-hidden="true">⛺</span>
                         <h3>Data Barang</h3>
                         <p>Kelola data perlengkapan camping, harga sewa, dan stok barang.</p>
                         <span class="ad-card-link">Kelola Barang →</span>
                     </a>
 
-                    {{-- 08 Data Kategori --}}
+                    {{-- 07 Data Kategori --}}
                     <a href="{{ route('categories.index') }}" class="ad-card">
-                        <span class="ad-card-num">08</span>
+                        <span class="ad-card-num">07</span>
                         <span class="ad-card-icon" aria-hidden="true">🗂️</span>
                         <h3>Data Kategori</h3>
                         <p>Kelola kategori perlengkapan camping yang tersedia.</p>
