@@ -263,10 +263,10 @@
 
                         @auth
                             @if (auth()->user()->role?->name === 'penyewa')
-                                <a href="{{ route('rentals.create') }}"
-                                   class="product-action">
-                                    Ajukan Sewa →
-                                </a>
+                            <a href="{{ route('rentals.create', ['kategori_ids' => [$category->id]]) }}"
+                            class="product-action">
+                                Ajukan Sewa →
+                            </a>
                             @else
                                 <span class="product-stock">
                                     Login sebagai penyewa untuk menyewa.

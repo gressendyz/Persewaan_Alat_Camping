@@ -12,7 +12,6 @@
         color: #263c31;
     }
 
-    /* HEADER */
     .rental-create-header {
         margin-bottom: 28px;
     }
@@ -38,7 +37,6 @@
         line-height: 1.7;
     }
 
-    /* CARD UTAMA */
     .rental-create-card {
         margin-bottom: 25px;
         padding: 28px;
@@ -66,7 +64,6 @@
         line-height: 1.6;
     }
 
-    /* FORM TANGGAL */
     .rental-date-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -93,17 +90,13 @@
         color: #344b3c;
         font-family: inherit;
         font-size: 14px;
-        outline: none;
-        transition: .2s ease;
     }
 
     .rental-form-group input:focus {
         border-color: #286b4d;
-        background: #fff;
-        box-shadow: 0 0 0 3px rgba(40, 107, 77, .10);
+        outline: 2px solid rgba(40, 107, 77, .12);
     }
 
-    /* TOMBOL */
     .rental-primary-button {
         display: inline-flex;
         align-items: center;
@@ -125,16 +118,14 @@
 
     .rental-primary-button:hover {
         background: #286b4d;
-        transform: translateY(-1px);
+        color: white;
     }
 
     .rental-primary-button:disabled {
         background: #aab8ad;
         cursor: not-allowed;
-        transform: none;
     }
 
-    /* NOTIFIKASI */
     .rental-alert {
         margin-bottom: 22px;
         padding: 15px 18px;
@@ -160,7 +151,6 @@
         padding-left: 20px;
     }
 
-    /* INFORMASI TANGGAL */
     .rental-result-info {
         margin-bottom: 22px;
         padding: 14px 17px;
@@ -172,7 +162,74 @@
         line-height: 1.7;
     }
 
-    /* GRID KERANJANG */
+    /* PILIH KATEGORI */
+    .rental-category-area {
+        margin-bottom: 24px;
+        padding: 20px;
+        border: 1px solid #e5ece5;
+        border-radius: 12px;
+        background: #fbfcfa;
+    }
+
+    .rental-category-title {
+        margin-bottom: 5px;
+        color: #174d38;
+        font-size: 15px;
+        font-weight: 750;
+    }
+
+    .rental-category-description {
+        margin-bottom: 15px;
+        color: #89928b;
+        font-size: 12px;
+    }
+
+    .rental-category-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rental-category-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 45px;
+        padding: 11px 13px;
+        border: 1px solid #dce6dc;
+        border-radius: 9px;
+        background: #fff;
+        color: #405747;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .rental-category-option:has(input:checked) {
+        border-color: #4d8963;
+        background: #edf6ee;
+        color: #174d38;
+    }
+
+    .rental-category-option input {
+        width: 16px;
+        height: 16px;
+        accent-color: #174d38;
+        cursor: pointer;
+    }
+
+    .rental-category-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 15px;
+    }
+
+    .rental-category-actions button {
+        min-height: 40px;
+    }
+
+    /* GRID PRODUK */
     .rental-cart-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -196,7 +253,6 @@
         transform: translateY(-2px);
     }
 
-    /* FOTO PRODUK */
     .rental-cart-image {
         width: 100%;
         height: 155px;
@@ -218,7 +274,6 @@
         transform: scale(1.05);
     }
 
-    /* STOK */
     .rental-cart-top {
         display: flex;
         justify-content: flex-end;
@@ -242,7 +297,6 @@
         color: #ad443a;
     }
 
-    /* NAMA DAN HARGA */
     .rental-cart-item h3 {
         margin: 0 0 8px;
         color: #244b35;
@@ -263,7 +317,6 @@
         font-weight: 400;
     }
 
-    /* INPUT JUMLAH */
     .rental-cart-quantity {
         display: flex;
         justify-content: space-between;
@@ -291,12 +344,6 @@
         font-family: inherit;
         font-size: 13px;
         text-align: center;
-        outline: none;
-    }
-
-    .rental-cart-quantity input:focus {
-        border-color: #286b4d;
-        box-shadow: 0 0 0 3px rgba(40, 107, 77, .09);
     }
 
     .rental-cart-unavailable {
@@ -308,7 +355,6 @@
         font-weight: 600;
     }
 
-    /* BAGIAN AJUKAN */
     .rental-submit-area {
         display: flex;
         justify-content: space-between;
@@ -326,7 +372,6 @@
         line-height: 1.6;
     }
 
-    /* KOSONG */
     .rental-empty-message {
         padding: 28px 18px;
         border-radius: 10px;
@@ -336,7 +381,6 @@
         text-align: center;
     }
 
-    /* KEMBALI */
     .rental-back-link {
         display: inline-block;
         margin-top: 3px;
@@ -351,7 +395,6 @@
         text-decoration: underline;
     }
 
-    /* RESPONSIVE */
     @media (max-width: 650px) {
         .rental-create-page {
             padding: 30px 15px 50px;
@@ -365,12 +408,9 @@
             padding: 20px 16px;
         }
 
-        .rental-date-grid {
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-
-        .rental-cart-grid {
+        .rental-date-grid,
+        .rental-cart-grid,
+        .rental-category-grid {
             grid-template-columns: 1fr;
         }
 
@@ -390,15 +430,11 @@
     }
 </style>
 
-
 <div class="rental-create-page">
 
     {{-- HEADER --}}
     <header class="rental-create-header">
-
-        <span class="store-eyebrow">
-            CAMPRENT RENTAL SERVICE
-        </span>
+        <span class="store-eyebrow">CAMPRENT RENTAL SERVICE</span>
 
         <h1>Pengajuan Sewa</h1>
 
@@ -406,24 +442,18 @@
             Pilih tanggal penyewaan dan perlengkapan yang kamu butuhkan
             untuk memulai petualanganmu.
         </p>
-
     </header>
 
-
-    {{-- NOTIFIKASI SUKSES --}}
+    {{-- NOTIFIKASI --}}
     @if (session('status'))
         <div class="rental-alert rental-alert-success" role="status">
             {{ session('status') }}
         </div>
     @endif
 
-
-    {{-- NOTIFIKASI ERROR --}}
     @if ($errors->any())
         <div class="rental-alert rental-alert-error" role="alert">
-
             <strong>Pengajuan belum dapat diproses.</strong>
-
             <p>Periksa kembali informasi berikut:</p>
 
             <ul>
@@ -431,34 +461,33 @@
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-
         </div>
     @endif
-
 
     {{-- 01. PILIH TANGGAL --}}
     <section class="rental-create-card">
 
         <div class="rental-card-heading">
-
             <h2>01. Tentukan Jadwal Penyewaan</h2>
-
             <p>
                 Pilih tanggal mulai dan tanggal kembali untuk
                 melihat ketersediaan perlengkapan.
             </p>
-
         </div>
 
         <form method="GET" action="{{ route('rentals.create') }}">
 
+            {{-- Pertahankan kategori ketika mengecek tanggal --}}
+            @foreach ($kategoriIds as $kategoriId)
+                <input type="hidden"
+                       name="kategori_ids[]"
+                       value="{{ $kategoriId }}">
+            @endforeach
+
             <div class="rental-date-grid">
 
                 <div class="rental-form-group">
-
-                    <label for="tanggal_mulai">
-                        Tanggal Mulai
-                    </label>
+                    <label for="tanggal_mulai">Tanggal Mulai</label>
 
                     <input
                         id="tanggal_mulai"
@@ -467,14 +496,10 @@
                         value="{{ old('tanggal_mulai', $tanggal['tanggal_mulai'] ?? '') }}"
                         required
                     >
-
                 </div>
 
                 <div class="rental-form-group">
-
-                    <label for="tanggal_kembali_rencana">
-                        Tanggal Kembali
-                    </label>
+                    <label for="tanggal_kembali_rencana">Tanggal Kembali</label>
 
                     <input
                         id="tanggal_kembali_rencana"
@@ -483,7 +508,6 @@
                         value="{{ old('tanggal_kembali_rencana', $tanggal['tanggal_kembali_rencana'] ?? '') }}"
                         required
                     >
-
                 </div>
 
             </div>
@@ -493,240 +517,268 @@
             </button>
 
         </form>
-
     </section>
 
-
     {{-- 02. PILIH PERLENGKAPAN --}}
-    @if ($perlengkapans->isEmpty())
-
-        <section class="rental-create-card">
-
-            <div class="rental-empty-message">
-                Belum ada perlengkapan aktif yang tersedia.
-            </div>
-
-        </section>
-
-    @elseif (isset($tanggal['tanggal_mulai'], $tanggal['tanggal_kembali_rencana']))
+    @if (isset($tanggal['tanggal_mulai'], $tanggal['tanggal_kembali_rencana']))
 
         <section class="rental-create-card">
 
             <div class="rental-card-heading">
-
                 <h2>02. Pilih Perlengkapan</h2>
-
                 <p>
-                    Pilih perlengkapan dan masukkan jumlah unit
-                    yang ingin kamu sewa.
+                    Pilih kategori yang kamu butuhkan, kemudian tentukan
+                    jumlah setiap perlengkapan.
                 </p>
-
             </div>
-
 
             {{-- INFORMASI TANGGAL --}}
             <div class="rental-result-info">
-
                 <strong>Jadwal penyewaan:</strong><br>
-
                 {{ $tanggal['tanggal_mulai'] }}
                 sampai
                 {{ $tanggal['tanggal_kembali_rencana'] }}
-
             </div>
 
+            {{-- PILIH KATEGORI --}}
+            <form
+                method="GET"
+                action="{{ route('rentals.create') }}"
+                id="category-filter-form"
+                onsubmit="return validateRentalCategories()"
+            >
 
-            {{-- FORM KERANJANG --}}
-            <form method="POST" action="{{ route('rentals.store') }}">
+                <input type="hidden"
+                       name="tanggal_mulai"
+                       value="{{ $tanggal['tanggal_mulai'] }}">
 
-                @csrf
+                <input type="hidden"
+                       name="tanggal_kembali_rencana"
+                       value="{{ $tanggal['tanggal_kembali_rencana'] }}">
 
-                <input
-                    type="hidden"
-                    name="tanggal_mulai"
-                    value="{{ $tanggal['tanggal_mulai'] }}"
-                >
+                <div class="rental-category-area">
 
-                <input
-                    type="hidden"
-                    name="tanggal_kembali_rencana"
-                    value="{{ $tanggal['tanggal_kembali_rencana'] }}"
-                >
+                    <div class="rental-category-title">
+                        Pilih Kategori Perlengkapan
+                    </div>
 
+                    <div class="rental-category-description">
+                        Kamu bisa memilih lebih dari satu kategori.
+                    </div>
 
-                {{-- GRID CARD PERLENGKAPAN --}}
-                <div class="rental-cart-grid">
+                    <div class="rental-category-grid">
 
-                    @foreach ($perlengkapans as $alat)
+                        @foreach ($categories as $category)
 
-                        @php
-                            $sisa = $sisaPerAlat[$alat->id];
-                            $namaAlat = strtolower($alat->nama);
+                            <label class="rental-category-option">
 
-                            /*
-                             * GAMBAR PRODUK
-                             * Gambar dipilih berdasarkan nama barang,
-                             * bukan berdasarkan kategori.
-                             */
-
-                            if (str_contains($namaAlat, 'headlamp')) {
-                                $gambarAlat = 'images/headlamp.webp';
-                                $fallbackGambar = 'images/penerangan.webp';
-
-                            } elseif (
-                                str_contains($namaAlat, 'lampu tenda') ||
-                                str_contains($namaAlat, 'lampu led')
-                            ) {
-                                $gambarAlat = 'images/lampu-tenda.webp';
-                                $fallbackGambar = 'images/penerangan.webp';
-
-                            } elseif (str_contains($namaAlat, 'kompor')) {
-                                $gambarAlat = 'images/kompor-portable.webp';
-                                $fallbackGambar = 'images/alat-masak.webp';
-
-                            } elseif (str_contains($namaAlat, 'nesting')) {
-                                $gambarAlat = 'images/nesting.webp';
-                                $fallbackGambar = 'images/alat-masak.webp';
-
-                            } elseif (str_contains($namaAlat, 'matras')) {
-                                $gambarAlat = 'images/matras.webp';
-                                $fallbackGambar = 'images/sleeping-bag.webp';
-
-                            } elseif (str_contains($namaAlat, 'sleeping bag')) {
-                                $gambarAlat = 'images/sleeping-bag.webp';
-                                $fallbackGambar = 'images/sleeping-bag.webp';
-
-                            } elseif (str_contains($namaAlat, 'daypack')) {
-                                $gambarAlat = 'images/daypack.webp';
-                                $fallbackGambar = 'images/carrier.webp';
-
-                            } elseif (str_contains($namaAlat, 'carrier')) {
-                                $gambarAlat = 'images/carrier.webp';
-                                $fallbackGambar = 'images/carrier.webp';
-
-                            } elseif (str_contains($namaAlat, 'sepatu')) {
-                                $gambarAlat = 'images/sepatu-hiking.webp';
-                                $fallbackGambar = 'images/sepatu-hiking.webp';
-
-                            } elseif (str_contains($namaAlat, 'tenda')) {
-                                $gambarAlat = 'images/tenda-camping.webp';
-                                $fallbackGambar = 'images/tenda-camping.webp';
-
-                            } else {
-                                $gambarAlat = 'images/camping-hero.webp';
-                                $fallbackGambar = 'images/camping-hero.webp';
-                            }
-                        @endphp
-
-                        <div class="rental-cart-item">
-
-                            {{-- FOTO PRODUK --}}
-                            <div class="rental-cart-image">
-
-                                <img
-                                    src="{{ asset($gambarAlat) }}"
-                                    alt="{{ $alat->nama }}"
-                                    loading="lazy"
-                                    onerror="this.onerror=null;this.src='{{ asset($fallbackGambar) }}';"
+                                <input
+                                    type="checkbox"
+                                    name="kategori_ids[]"
+                                    value="{{ $category->id }}"
+                                    @checked(in_array($category->id, $kategoriIds))
                                 >
 
-                            </div>
+                                <span>{{ $category->name }}</span>
 
+                            </label>
 
-                            {{-- STOK --}}
-                            <div class="rental-cart-top">
+                        @endforeach
 
+                    </div>
+
+                    <div class="rental-category-actions">
+                        <button type="submit" class="rental-primary-button">
+                            Tampilkan Perlengkapan →
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+            {{-- PRODUK KOSONG --}}
+            @if ($perlengkapans->isEmpty())
+
+                <div class="rental-empty-message">
+                    Belum ada perlengkapan aktif dalam kategori yang dipilih.
+                    Silakan pilih kategori lainnya.
+                </div>
+
+            @else
+
+                {{-- FORM KERANJANG --}}
+                <form method="POST" action="{{ route('rentals.store') }}">
+                    @csrf
+
+                    {{-- KATEGORI YANG DIPILIH --}}
+                    @foreach ($kategoriIds as $kategoriId)
+                        <input type="hidden"
+                               name="kategori_ids[]"
+                               value="{{ $kategoriId }}">
+                    @endforeach
+
+                    <input
+                        type="hidden"
+                        name="tanggal_mulai"
+                        value="{{ $tanggal['tanggal_mulai'] }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="tanggal_kembali_rencana"
+                        value="{{ $tanggal['tanggal_kembali_rencana'] }}"
+                    >
+
+                    {{-- GRID PRODUK --}}
+                    <div class="rental-cart-grid">
+
+                        @foreach ($perlengkapans as $alat)
+
+                            @php
+                                $sisa = $sisaPerAlat[$alat->id] ?? 0;
+                                $namaAlat = strtolower($alat->nama);
+
+                                if (str_contains($namaAlat, 'headlamp')) {
+                                    $gambarAlat = 'images/headlamp.webp';
+                                    $fallbackGambar = 'images/penerangan.webp';
+
+                                } elseif (
+                                    str_contains($namaAlat, 'lampu tenda') ||
+                                    str_contains($namaAlat, 'lampu led')
+                                ) {
+                                    $gambarAlat = 'images/lampu-tenda.webp';
+                                    $fallbackGambar = 'images/penerangan.webp';
+
+                                } elseif (str_contains($namaAlat, 'kompor')) {
+                                    $gambarAlat = 'images/kompor-portable.webp';
+                                    $fallbackGambar = 'images/alat-masak.webp';
+
+                                } elseif (str_contains($namaAlat, 'nesting')) {
+                                    $gambarAlat = 'images/nesting.webp';
+                                    $fallbackGambar = 'images/alat-masak.webp';
+
+                                } elseif (str_contains($namaAlat, 'matras')) {
+                                    $gambarAlat = 'images/matras.webp';
+                                    $fallbackGambar = 'images/sleeping-bag.webp';
+
+                                } elseif (str_contains($namaAlat, 'sleeping bag')) {
+                                    $gambarAlat = 'images/sleeping-bag.webp';
+                                    $fallbackGambar = 'images/sleeping-bag.webp';
+
+                                } elseif (str_contains($namaAlat, 'daypack')) {
+                                    $gambarAlat = 'images/daypack.webp';
+                                    $fallbackGambar = 'images/carrier.webp';
+
+                                } elseif (str_contains($namaAlat, 'carrier')) {
+                                    $gambarAlat = 'images/carrier.webp';
+                                    $fallbackGambar = 'images/carrier.webp';
+
+                                } elseif (str_contains($namaAlat, 'sepatu')) {
+                                    $gambarAlat = 'images/sepatu-hiking.webp';
+                                    $fallbackGambar = 'images/sepatu-hiking.webp';
+
+                                } elseif (str_contains($namaAlat, 'tenda')) {
+                                    $gambarAlat = 'images/tenda-camping.webp';
+                                    $fallbackGambar = 'images/tenda-camping.webp';
+
+                                } else {
+                                    $gambarAlat = 'images/camping-hero.webp';
+                                    $fallbackGambar = 'images/camping-hero.webp';
+                                }
+                            @endphp
+
+                            <div class="rental-cart-item">
+
+                                {{-- FOTO --}}
+                                <div class="rental-cart-image">
+                                    <img
+                                        src="{{ asset($gambarAlat) }}"
+                                        alt="{{ $alat->nama }}"
+                                        loading="lazy"
+                                        onerror="this.onerror=null;this.src='{{ asset($fallbackGambar) }}';"
+                                    >
+                                </div>
+
+                                {{-- STOK --}}
+                                <div class="rental-cart-top">
+                                    @if ($sisa > 0)
+                                        <span class="rental-cart-stock">
+                                            {{ $sisa }} unit tersedia
+                                        </span>
+                                    @else
+                                        <span class="rental-cart-stock unavailable">
+                                            Stok penuh
+                                        </span>
+                                    @endif
+                                </div>
+
+                                {{-- NAMA --}}
+                                <h3>{{ $alat->nama }}</h3>
+
+                                {{-- HARGA --}}
+                                <div class="rental-cart-price">
+                                    Rp{{ number_format((float) $alat->tarif_harian, 0, ',', '.') }}
+                                    <small>/ hari</small>
+                                </div>
+
+                                {{-- JUMLAH --}}
                                 @if ($sisa > 0)
 
-                                    <span class="rental-cart-stock">
-                                        {{ $sisa }} unit tersedia
-                                    </span>
+                                    <div class="rental-cart-quantity">
+                                        <label for="jumlah-{{ $alat->id }}">
+                                            Jumlah sewa
+                                        </label>
+
+                                        <input
+                                            id="jumlah-{{ $alat->id }}"
+                                            type="number"
+                                            name="jumlah[{{ $alat->id }}]"
+                                            min="0"
+                                            max="{{ $sisa }}"
+                                            step="1"
+                                            value="{{ min($sisa, (int) old('jumlah.' . $alat->id, 0)) }}"
+                                            aria-label="Jumlah sewa {{ $alat->nama }}"
+                                        >
+                                    </div>
 
                                 @else
 
-                                    <span class="rental-cart-stock unavailable">
-                                        Stok penuh
-                                    </span>
+                                    <div class="rental-cart-unavailable">
+                                        Belum tersedia untuk tanggal ini.
+                                    </div>
 
                                 @endif
 
                             </div>
 
+                        @endforeach
 
-                            {{-- NAMA PERLENGKAPAN --}}
-                            <h3>{{ $alat->nama }}</h3>
+                    </div>
 
+                    {{-- TOMBOL AJUKAN --}}
+                    <div class="rental-submit-area">
 
-                            {{-- HARGA --}}
-                            <div class="rental-cart-price">
+                        <span class="rental-submit-note">
+                            Pastikan jumlah unit sesuai dengan kebutuhanmu.
+                        </span>
 
-                                Rp{{ number_format($alat->tarif_harian, 0, ',', '.') }}
+                        <button
+                            type="submit"
+                            class="rental-primary-button"
+                            @disabled(collect($sisaPerAlat)->max() <= 0)
+                        >
+                            Ajukan Sewa →
+                        </button>
 
-                                <small>/ hari</small>
+                    </div>
 
-                            </div>
+                </form>
 
-
-                            {{-- INPUT JUMLAH --}}
-                            @if ($sisa > 0)
-
-                                <div class="rental-cart-quantity">
-
-                                    <label for="jumlah-{{ $alat->id }}">
-                                        Jumlah sewa
-                                    </label>
-
-                                    <input
-                                        id="jumlah-{{ $alat->id }}"
-                                        type="number"
-                                        name="jumlah[{{ $alat->id }}]"
-                                        min="0"
-                                        max="{{ $sisa }}"
-                                        step="1"
-                                        value="{{ min($sisa, (int) old('jumlah.' . $alat->id, 0)) }}"
-                                        aria-label="Jumlah sewa {{ $alat->nama }}"
-                                    >
-
-                                </div>
-
-                            @else
-
-                                <div class="rental-cart-unavailable">
-                                    Belum tersedia untuk tanggal ini.
-                                </div>
-
-                            @endif
-
-                        </div>
-
-                    @endforeach
-
-                </div>
-
-
-                {{-- TOMBOL AJUKAN --}}
-                <div class="rental-submit-area">
-
-                    <span class="rental-submit-note">
-                        Pastikan jumlah unit sesuai dengan kebutuhanmu.
-                    </span>
-
-                    <button
-                        type="submit"
-                        class="rental-primary-button"
-                        @disabled(max($sisaPerAlat) === 0)
-                    >
-                        Ajukan Sewa →
-                    </button>
-
-                </div>
-
-            </form>
+            @endif
 
         </section>
 
     @endif
-
 
     {{-- KEMBALI --}}
     <a href="{{ route('dashboard') }}" class="rental-back-link">
@@ -734,5 +786,21 @@
     </a>
 
 </div>
+
+<script>
+    function validateRentalCategories() {
+        const form = document.getElementById('category-filter-form');
+        const checked = form.querySelectorAll(
+            'input[name="kategori_ids[]"]:checked'
+        );
+
+        if (checked.length === 0) {
+            alert('Pilih minimal satu kategori perlengkapan.');
+            return false;
+        }
+
+        return true;
+    }
+</script>
 
 @endsection
