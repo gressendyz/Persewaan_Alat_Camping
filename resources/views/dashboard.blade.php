@@ -656,5 +656,40 @@
                 </div>
             </section>
         </div>
+
+        @elseif ($role === 'petugas')
+        <div class="admin-dashboard">
+            <section class="admin-welcome">
+                <h1>Selamat Datang, {{ $user->name }}.</h1>
+                <p>Pantau alat yang masih disewa dan catat kondisi alat yang dikembalikan.</p>
+            </section>
+
+            <h2 class="admin-heading">Ringkasan Pengembalian</h2>
+
+            <section class="admin-stats" aria-label="Ringkasan pengembalian alat">
+                @foreach ([
+                    'Belum Kembali' => $totalBelumKembali,
+                    'Kembali Baik' => $totalKembaliBaik,
+                    'Kembali Rusak' => $totalKembaliRusak,
+                    'Hilang' => $totalHilang,
+                ] as $label => $total)
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">{{ $label }}</div>
+                        <div class="admin-stat-value">
+                            {{ number_format($total, 0, ',', '.') }} unit
+                        </div>
+                    </div>
+                @endforeach
+            </section>
+
+            <section class="admin-menu" aria-label="Menu Petugas">
+                <a href="{{ route('rental-returns.index') }}" class="admin-menu-card">
+                    <div class="admin-menu-icon" aria-hidden="true">↩</div>
+                    <h3>Pengembalian Alat</h3>
+                    <p>Periksa kelengkapan dan kondisi alat yang dikembalikan.</p>
+                    <span class="admin-menu-link">Lihat Pengembalian →</span>
+                </a>
+            </section>
+        </div>
     @endif
 @endsection
