@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Perlengkapan;
 use App\Models\Rental;
+use App\Models\Payment;
 use App\Services\RentalAvailability;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
@@ -19,6 +20,13 @@ class RentalController extends Controller
     {
         $rentals = Rental::query()
             ->where('user_id', $request->user()->id)
+            ->addSelect([
+                'payment_id' => Payment::query()
+                    ->select('payments.id')
+                    ->whereColumn('payments.rental_id', 'rentals.id')
+                    ->latest('payments.id')
+                    ->limit(1),
+            ])
             ->orderByDesc('id')
             ->paginate(10);
 

@@ -254,6 +254,7 @@
                             <th>Rencana Kembali</th>
                             <th>Total Biaya</th>
                             <th>Status</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
 
@@ -293,6 +294,22 @@
                                     <span class="rental-status {{ $statusClass }}">
                                         {{ $statusLabel }}
                                     </span>
+                                </td>
+                                <td>
+                                    @if ($rental->status === 'menunggu_pembayaran')
+                                        @if (!$rental->expires_at?->isFuture())
+                                            <span>Waktu pembayaran habis</span>
+                                        @elseif ($rental->payment_id === null)
+                                            <a href="{{ route('payments.customer.create', $rental) }}"
+                                            class="rentals-btn">
+                                                Lanjutkan Pembayaran
+                                            </a>
+                                        @else
+                                            <span>Menunggu konfirmasi tunai</span>
+                                        @endif
+                                    @else
+                                        <span>—</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
