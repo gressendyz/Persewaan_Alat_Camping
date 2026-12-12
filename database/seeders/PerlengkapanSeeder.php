@@ -37,8 +37,8 @@ class PerlengkapanSeeder extends Seeder
         foreach ($data as $namaKategori => $daftarAlat) {
             // Ambil kategori, kalau belum ada langsung dibuat
             $kategori = Category::firstOrCreate(
-                ['nama' => $namaKategori],
-                ['deskripsi' => 'Kategori ' . $namaKategori]
+                ['name' => $namaKategori],
+                ['description' => 'Kategori ' . $namaKategori]
             );
 
             foreach ($daftarAlat as $alat) {
